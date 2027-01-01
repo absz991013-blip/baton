@@ -372,6 +372,8 @@
   async function processAudio(blob, filename) {
     resetRitual();
     setNote("");
+    let localAudioUrl = null;
+    try { localAudioUrl = URL.createObjectURL(blob); } catch (_) { localAudioUrl = null; }
     const loading = showLoading("Listening back…", [
       "Transcribing with " + "gemini-transcribe-1",
       "Structuring evidence-backed cards with gemini-3.5-flash-lite",
@@ -384,7 +386,7 @@
       fd.append("audio", blob, filename);
       const res = await api("/api/handover", { method: "POST", body: fd });
       loading.finish();
-      applyHandoverPayload(res, "live");
+      applyHandoverPayload(res, "live", localAudioUrl);
     } catch (e) {
       loading.stop();
       showPanel("stepCards");
@@ -406,7 +408,7 @@
     try {
       const res = await api("/api/samples/" + encodeURIComponent(sampleId) + "/live", { method: "POST" });
       loading.finish();
-      applyHandoverPayload(res, "live");
+      applyHandoverPayload(res, "live", res.audio_url || null);
       setNote("Live run on the bundled recording — every card above came from a fresh Gemini call just now.", null, null);
     } catch (e) {
       loading.stop();
@@ -416,7 +418,7 @@
     }
   }
 
-  function applyHandoverPayload(res, mode) {
+  function applyHandoverPayload(res, mode, localAudioUrl) {
     state.mode = mode;
     state.sessionId = res.session_id || null;
     state.transcript = res.transcript || "";
@@ -431,7 +433,7 @@
     state.brief = null;
     state.quiz = null;
     state.briefAudioUrl = null;
-    state.audioUrl = res.audio_url || null;
+    state.audioUrl = localAudioUrl || res.audio_url || null;
     state.meta = res.meta || {};
     state.interviewSent = false;
     renderCardsStep();
@@ -699,7 +701,13 @@
       const res = await api("/api/interview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: state.sessionId, answers }),
+        body: JSON.stringify({
+          session_id: state.sessionId,
+          transcript: state.transcript,
+          cards: state.cards,
+          questions: state.questions,
+          answers,
+        }),
       });
       state.cards = res.cards || state.cards;
       state.applied = res.applied || [];
@@ -730,17 +738,18 @@
       if (!state.brief) {
         const briefRes = await api("/api/brief", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ session_id: state.sessionId }),
+          body: JSON.stringify({ session_id: state.sessionId, cards: state.cards }),
         });
         state.brief = briefRes;
-        state.briefAudioUrl = briefRes.audio_url || null;
+        state.briefAudioUrl = briefRes.audio_url || briefRes.audio_data_url || null;
       }
       if (!state.quiz) {
         const quizRes = await api("/api/quiz", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ session_id: state.sessionId }),
+          body: JSON.stringify({ session_id: state.sessionId, cards: state.cards }),
         });
         state.quiz = quizRes.quiz;
+        state.quizTicket = quizRes.ticket || null;
       }
       loading.finish();
       if (!state.quiz) { toast("No quiz could be built for this handover."); }
@@ -932,7 +941,7 @@
     try {
       const body = state.mode === "sample"
         ? { source: "sample", id: state.sampleId, selected_index: index }
-        : { source: "session", id: state.sessionId, selected_index: index };
+        : { source: "session", id: state.sessionId, ticket: state.quizTicket || null, selected_index: index };
       const g = await api("/api/quiz/grade", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
       });
@@ -988,6 +997,9 @@
 
   function resetRitual() {
     clearInterval(state.quizTimer);
+    if (state.audioUrl && String(state.audioUrl).startsWith("blob:")) {
+      try { URL.revokeObjectURL(state.audioUrl); } catch (_) { /* ignore */ }
+    }
     state.mode = null;
     state.sampleId = null;
     state.sessionId = null;
@@ -1003,6 +1015,7 @@
     state.recurrence = { alerts: [] };
     state.brief = null;
     state.quiz = null;
+    state.quizTicket = null;
     state.briefAudioUrl = null;
     state.audioUrl = null;
     state.meta = {};

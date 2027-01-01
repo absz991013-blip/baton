@@ -22,5 +22,8 @@ Thumbs.db
 .idea/
 .vscode/
 
+# local build output
+build/
+
 # local bench scratch
 bench/run_log.txt

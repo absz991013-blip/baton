@@ -191,6 +191,61 @@ def test_ip_rate_limit_returns_friendly_429(client, monkeypatch):
     assert "Too many requests" in r.json()["detail"]
 
 
+def test_stateless_ritual_survives_a_lost_session(client, live_session):
+    """Serverless containers can drop memory between calls: the browser re-sends what it holds."""
+    body = live_session
+    transcript = body["transcript"]
+    cards = body["structure"]["cards"]
+    questions = body["questions"]
+    # wipe every server-side session to simulate a cold Lambda container
+    client.app.state.sessions._sessions.clear()
+
+    r = client.post("/api/interview", json={
+        "transcript": transcript, "cards": cards, "questions": questions,
+        "answers": [{"question_id": "q1", "answer": "No, it is closed now."}],
+    })
+    assert r.status_code == 200, r.text
+    updated = r.json()["cards"]
+    assert {c["id"]: c for c in updated}["c2"]["status"] == "closed"
+
+    r = client.post("/api/brief", json={"cards": updated})
+    assert r.status_code == 200, r.text
+    brief = r.json()
+    assert brief["audio_data_url"].startswith("data:audio/wav;base64,")
+    assert brief["audio_url"] is None
+
+    r = client.post("/api/quiz", json={"cards": updated})
+    assert r.status_code == 200, r.text
+    quiz = r.json()
+    assert quiz["ticket"] and len(quiz["quiz"]["options"]) == 3
+
+    r = client.post("/api/quiz/grade", json={"source": "session", "ticket": quiz["ticket"], "selected_index": 1})
+    assert r.status_code == 200, r.text
+    g = r.json()
+    assert g["correct"] is True
+    assert g["grader"] == "gemini-decision-2"
+
+    r = client.post("/api/quiz/grade", json={"source": "session", "ticket": quiz["ticket"], "selected_index": 0})
+    wrong = r.json()
+    assert wrong["correct"] is False
+    assert wrong["evidence_quote"].startswith("Press three has a hydraulic oil leak")
+
+
+def test_garbage_ticket_is_rejected(client):
+    r = client.post("/api/quiz/grade", json={"source": "session", "ticket": "not-a-ticket", "selected_index": 0})
+    assert r.status_code == 404
+
+
+def test_session_quiz_returns_public_quiz_and_ticket(client, live_session):
+    sid = live_session["session_id"]
+    r = client.post("/api/quiz", json={"session_id": sid, "cards": live_session["structure"]["cards"]})
+    body = r.json()
+    assert "correct_index" not in body["quiz"]
+    assert body["ticket"]
+    g = client.post("/api/quiz/grade", json={"source": "session", "id": sid, "ticket": body["ticket"], "selected_index": 1}).json()
+    assert g["correct"] is True
+
+
 def read_sample(sid: str) -> dict:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(root, "data", "samples", f"{sid}.json"), encoding="utf-8") as f:

@@ -4,6 +4,8 @@ All Gemini calls happen here, server-side. The browser never sees an API key.
 """
 from __future__ import annotations
 
+import base64
+import json
 import logging
 import os
 import time
@@ -43,18 +45,50 @@ EXT_MIME = {".webm": "audio/webm", ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".m
 
 
 class AnswersBody(BaseModel):
-    session_id: str
+    session_id: Optional[str] = None
+    transcript: Optional[str] = None
+    cards: Optional[list[dict]] = None
+    questions: Optional[list[dict]] = None
     answers: list[dict] = Field(default_factory=list)
 
 
 class SessionBody(BaseModel):
-    session_id: str
+    session_id: Optional[str] = None
+    cards: Optional[list[dict]] = None
 
 
 class GradeBody(BaseModel):
     source: str = "session"  # "session" | "sample"
-    id: str
+    id: Optional[str] = None
+    quiz: Optional[dict] = None
+    ticket: Optional[str] = None
     selected_index: int
+
+
+def _make_ticket(quiz: dict) -> str:
+    """Opaque base64 ticket carrying the answer key so the server stays stateless."""
+    payload = {
+        "question": quiz["question"],
+        "options": quiz["options"],
+        "correct_index": quiz["correct_index"],
+        "explanation": quiz.get("explanation"),
+        "evidence_card_id": quiz.get("evidence_card_id"),
+        "evidence_quote": quiz.get("evidence_quote"),
+        "evidence_equipment": quiz.get("evidence_equipment"),
+    }
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii")
+
+
+def _read_ticket(ticket: str) -> Optional[dict]:
+    try:
+        raw = base64.urlsafe_b64decode(ticket.encode("ascii"))
+        data = json.loads(raw.decode("utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("options"), list) and isinstance(data.get("correct_index"), int):
+            return data
+    except (ValueError, TypeError):
+        pass
+    return None
 
 
 def _client_ip(request: Request) -> str:
@@ -254,29 +288,43 @@ def create_app(service: Optional[GeminiService] = None) -> FastAPI:
     @app.post("/api/interview")
     def interview(body: AnswersBody, request: Request):
         _check_ip(request)
-        session = sessions.get(body.session_id)
-        if not session:
+        session = sessions.get(body.session_id) if body.session_id else None
+        if body.session_id and not session:
             raise HTTPException(status_code=404, detail="Session expired. Please pass the baton again.")
-        _check_session(session)
-        cards = session.get("cards_final") or session["structure"]["cards"]
+        if session is not None:
+            _check_session(session)
+            transcript = session["transcript"]
+            cards = session.get("cards_final") or session["structure"]["cards"]
+            questions = session.get("questions", [])
+        else:
+            if not body.cards or not body.transcript:
+                raise HTTPException(status_code=404, detail="Session expired. Please pass the baton again.")
+            transcript = body.transcript
+            cards = body.cards
+            questions = body.questions or []
         if not cards:
-            return {"cards": [], "applied": [], "meta": {"model": None, "ms": 0}}
-        q_by_id = {q["id"]: q for q in session.get("questions", [])}
+            return {"cards": [], "applied": [], "rejected": [], "meta": {"model": None, "ms": 0}}
+        q_by_id = {q["id"]: q for q in questions}
         qa = []
         for item in body.answers:
             q = q_by_id.get(item.get("question_id"))
             answer = (item.get("answer") or "").strip()
-            if not q or not answer:
+            if not answer:
+                continue
+            target = q["target_card_id"] if q else item.get("target_card_id")
+            qtext = q["question"] if q else item.get("question", "")
+            if not target:
                 continue
             qa.append({
-                "question_id": q["id"],
-                "target_card_id": q["target_card_id"],
-                "question": q["question"],
+                "question_id": item.get("question_id"),
+                "target_card_id": target,
+                "question": qtext,
                 "answer": answer[:500],
             })
-        result = pipeline.apply_interview(svc, session["transcript"], cards, qa)
-        session["cards_final"] = result["cards"]
-        session["qa"] = (session.get("qa") or []) + qa
+        result = pipeline.apply_interview(svc, transcript, cards, qa)
+        if session is not None:
+            session["cards_final"] = result["cards"]
+            session["qa"] = (session.get("qa") or []) + qa
         return {
             "cards": result["cards"],
             "applied": result["applied"],
@@ -287,24 +335,35 @@ def create_app(service: Optional[GeminiService] = None) -> FastAPI:
     @app.post("/api/brief")
     def brief(body: SessionBody, request: Request):
         _check_ip(request)
-        session = sessions.get(body.session_id)
-        if not session:
+        session = sessions.get(body.session_id) if body.session_id else None
+        if body.session_id and not session:
             raise HTTPException(status_code=404, detail="Session expired. Please pass the baton again.")
-        _check_session(session)
-        if session.get("brief"):
-            b = session["brief"]
-            return {
-                "script": b["script"],
-                "audio_url": f"/api/brief/{session['id']}.wav" if b.get("audio") else None,
-                "voice": b.get("voice"),
-                "meta": b.get("meta", {}),
-            }
-        cards = session.get("cards_final") or session["structure"]["cards"]
+        if session is not None:
+            _check_session(session)
+            if session.get("brief"):
+                b = session["brief"]
+                return {
+                    "script": b["script"],
+                    "audio_url": f"/api/brief/{session['id']}.wav" if b.get("audio") else None,
+                    "audio_data_url": ("data:audio/wav;base64," + base64.b64encode(b["audio"]).decode("ascii")) if b.get("audio") else None,
+                    "voice": b.get("voice"),
+                    "meta": b.get("meta", {}),
+                }
+            cards = session.get("cards_final") or session["structure"]["cards"]
+        else:
+            if body.cards is None:
+                raise HTTPException(status_code=404, detail="Session expired. Please pass the baton again.")
+            cards = body.cards
         result = pipeline.build_brief(svc, cards, with_audio=True)
-        session["brief"] = {"script": result["script"], "audio": result["audio"], "voice": result["voice"], "meta": result["meta"]}
+        audio_data_url = None
+        if result.get("audio"):
+            audio_data_url = "data:audio/wav;base64," + base64.b64encode(result["audio"]).decode("ascii")
+        if session is not None:
+            session["brief"] = {"script": result["script"], "audio": result["audio"], "voice": result["voice"], "meta": result["meta"]}
         return {
             "script": result["script"],
-            "audio_url": f"/api/brief/{session['id']}.wav" if result.get("audio") else None,
+            "audio_url": f"/api/brief/{session['id']}.wav" if session is not None and result.get("audio") else None,
+            "audio_data_url": audio_data_url,
             "voice": result["voice"],
             "meta": result["meta"],
         }
@@ -319,59 +378,86 @@ def create_app(service: Optional[GeminiService] = None) -> FastAPI:
     @app.post("/api/quiz")
     def quiz(body: SessionBody, request: Request):
         _check_ip(request)
-        session = sessions.get(body.session_id)
-        if not session:
+        session = sessions.get(body.session_id) if body.session_id else None
+        if body.session_id and not session:
             raise HTTPException(status_code=404, detail="Session expired. Please pass the baton again.")
-        _check_session(session)
-        if session.get("quiz") is None:
-            cards = session.get("cards_final") or session["structure"]["cards"]
-            result = pipeline.build_quiz(svc, cards)
-            session["quiz"] = result["quiz"]
-            session["quiz_meta"] = result["meta"]
-        q = session.get("quiz")
+        if session is not None:
+            _check_session(session)
+            cards_for_quiz = session.get("cards_final") or session["structure"]["cards"]
+            if session.get("quiz") is None:
+                result = pipeline.build_quiz(svc, cards_for_quiz)
+                session["quiz"] = result["quiz"]
+                session["quiz_meta"] = result["meta"]
+            q = session.get("quiz")
+            meta = session.get("quiz_meta", {})
+        else:
+            if body.cards is None:
+                raise HTTPException(status_code=404, detail="Session expired. Please pass the baton again.")
+            cards_for_quiz = body.cards
+            result = pipeline.build_quiz(svc, cards_for_quiz)
+            q = result["quiz"]
+            meta = result["meta"]
         if not q:
-            return {"quiz": None, "meta": session.get("quiz_meta", {})}
+            return {"quiz": None, "ticket": None, "meta": meta}
+        ev_id = q.get("evidence_card_id") or q["options"][q["correct_index"]].get("card_id")
+        ev_card = next((c for c in cards_for_quiz if c["id"] == ev_id), None)
+        ticket_quiz = {**q, "evidence_quote": ev_card.get("quote") if ev_card else None,
+                       "evidence_equipment": ev_card.get("equipment") if ev_card else None}
         return {
             "quiz": {"question": q["question"], "options": [{"text": o["text"]} for o in q["options"]]},
-            "meta": session.get("quiz_meta", {}),
+            "ticket": _make_ticket(ticket_quiz),
+            "meta": meta,
         }
 
     @app.post("/api/quiz/grade")
     def quiz_grade(body: GradeBody, request: Request):
         _check_ip(request)
+        session = None
         if body.source == "sample":
-            sample = samples.get(body.id)
+            sample = samples.get(body.id or "")
             if not sample or not sample.get("quiz"):
                 raise HTTPException(status_code=404, detail="Unknown recorded shift.")
             quiz_full = sample["quiz"]
             cards = sample.get("cards_after") or sample["structure"]["cards"]
             limiter_key = "ip:" + _client_ip(request)
         else:
-            session = sessions.get(body.id)
-            if not session or not session.get("quiz"):
+            session = sessions.get(body.id) if body.id else None
+            quiz_full = None
+            if body.quiz and isinstance(body.quiz.get("options"), list):
+                quiz_full = body.quiz
+            elif body.ticket:
+                quiz_full = _read_ticket(body.ticket)
+            elif session is not None and session.get("quiz"):
+                quiz_full = session["quiz"]
+            if quiz_full is None:
                 raise HTTPException(status_code=404, detail="Quiz not found. Please reload the ritual.")
-            _check_session(session)
-            quiz_full = session["quiz"]
-            cards = session.get("cards_final") or session["structure"]["cards"]
-            limiter_key = "s:" + session["id"]
+            if session is not None:
+                _check_session(session)
+                cards = session.get("cards_final") or session["structure"]["cards"]
+                limiter_key = "s:" + session["id"]
+            else:
+                cards = []
+                limiter_key = "ip:" + _client_ip(request)
         if not limiter.allow(limiter_key, config.SESSION_RPM):
             raise HTTPException(status_code=429, detail="Too many requests in a minute. Try again in a moment.")
         result = pipeline.grade_quiz(svc, quiz_full, body.selected_index)
         ev_card = next((c for c in cards if c["id"] == result.get("evidence_card_id")), None)
         if ev_card is None and cards:
             ev_card = guard.priority_sorted(cards)[0]
-        result["evidence_quote"] = ev_card.get("quote") if ev_card else None
-        result["evidence_equipment"] = ev_card.get("equipment") if ev_card else None
+        result["evidence_quote"] = (ev_card.get("quote") if ev_card else None) or quiz_full.get("evidence_quote")
+        result["evidence_equipment"] = (ev_card.get("equipment") if ev_card else None) or quiz_full.get("evidence_equipment")
         result["explanation"] = quiz_full.get("explanation")
         return result
 
     @app.post("/api/recurrence")
     def recurrence(body: SessionBody, request: Request):
         _check_ip(request)
-        session = sessions.get(body.session_id)
-        if not session:
-            raise HTTPException(status_code=404, detail="Session expired.")
-        return session.get("recurrence") or {"alerts": [], "meta": {}}
+        session = sessions.get(body.session_id) if body.session_id else None
+        if session is not None:
+            return session.get("recurrence") or {"alerts": [], "meta": {}}
+        if body.cards is not None:
+            return pipeline.find_recurrence(svc, body.cards, history, sessions.recent_cards())
+        raise HTTPException(status_code=404, detail="Session expired.")
 
     @app.get("/")
     def index():
