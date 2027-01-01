@@ -1,0 +1,8 @@
+{
+ "id": "clean_en",
+ "title": "Clean English handover",
+ "blurb": "Day → Night · Press 3 leak + Conveyor 2 motor",
+ "voice": "en-US-GuyNeural",
+ "noise": "none",
+ "speech": "Night shift, this is Day shift handing over. Conveyor two motor is running hot. The temperature alarm went off twice this afternoon, so I slowed the line down and I am monitoring it. Press three has a hydraulic oil leak near the main cylinder. I put a drip tray underneath and tagged it out, but it is still open. Everything else is running normal."
+}

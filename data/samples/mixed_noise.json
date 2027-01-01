@@ -1,0 +1,196 @@
+{
+ "id": "mixed_noise",
+ "title": "Korean–English mix over machine noise",
+ "blurb": "4th shift in a row for Press 3 · mixing Korean + English with factory hum",
+ "audio_url": "/samples/mixed_noise.mp3",
+ "audio_seconds": 27.7,
+ "generated_at": "2027-01-02 01:08",
+ "transcript": "나이트 시프트 A 시프트 인계합니다. 3번 프레스에서 유압 오일 누유가 있어요. 오일이 메인 실린더 근처에서 계속 새고 있고 아직 오픈이에요. 드립 트레이는 놨어요. 그리고 라인 A 컨베이어 모터에서 이상한 소리가 나요. 아직 원인은 못 찾았어요. 확인 부탁해요.",
+ "structure": {
+  "has_handover": true,
+  "cards": [
+   {
+    "id": "c1",
+    "equipment": "3번 프레스",
+    "station": null,
+    "symptom": "유압 오일 누유",
+    "status": "open",
+    "severity": "high",
+    "kind": "leak",
+    "action_taken": "드립 트레이는 놨어요",
+    "quote": "3번 프레스에서 유압 오일 누유가 있어요. 오일이 메인 실린더 근처에서 계속 새고 있고 아직 오픈이에요. 드립 트레이는 놨어요.",
+    "confidence": 1.0,
+    "missing": [
+     "station"
+    ],
+    "needs_confirmation": false,
+    "answers": []
+   },
+   {
+    "id": "c2",
+    "equipment": "컨베이어 모터",
+    "station": "라인 A",
+    "symptom": "이상한 소리가 남",
+    "status": "open",
+    "severity": "medium",
+    "kind": "noise",
+    "action_taken": null,
+    "quote": "라인 A 컨베이어 모터에서 이상한 소리가 나요. 아직 원인은 못 찾았어요. 확인 부탁해요.",
+    "confidence": 1.0,
+    "missing": [
+     "action_taken"
+    ],
+    "needs_confirmation": false,
+    "answers": []
+   }
+  ],
+  "dropped": [],
+  "contradictions": []
+ },
+ "questions": [],
+ "interview": {
+  "answers": [],
+  "applied": []
+ },
+ "cards_after": [
+  {
+   "id": "c1",
+   "equipment": "3번 프레스",
+   "station": null,
+   "symptom": "유압 오일 누유",
+   "status": "open",
+   "severity": "high",
+   "kind": "leak",
+   "action_taken": "드립 트레이는 놨어요",
+   "quote": "3번 프레스에서 유압 오일 누유가 있어요. 오일이 메인 실린더 근처에서 계속 새고 있고 아직 오픈이에요. 드립 트레이는 놨어요.",
+   "confidence": 1.0,
+   "missing": [
+    "station"
+   ],
+   "needs_confirmation": false,
+   "answers": []
+  },
+  {
+   "id": "c2",
+   "equipment": "컨베이어 모터",
+   "station": "라인 A",
+   "symptom": "이상한 소리가 남",
+   "status": "open",
+   "severity": "medium",
+   "kind": "noise",
+   "action_taken": null,
+   "quote": "라인 A 컨베이어 모터에서 이상한 소리가 나요. 아직 원인은 못 찾았어요. 확인 부탁해요.",
+   "confidence": 1.0,
+   "missing": [
+    "action_taken"
+   ],
+   "needs_confirmation": false,
+   "answers": []
+  }
+ ],
+ "brief": {
+  "script": {
+   "sentences": [
+    {
+     "card_id": "c1",
+     "text": "야간 근무자 분들, 먼저 3번 프레스의 메인 실린더 근처 유압 오일 누유를 확인해주세요. 드립 트레이는 설치해 둔 상태입니다."
+    },
+    {
+     "card_id": "c2",
+     "text": "이어서 라인 A의 컨베이어 모터에서 나는 이상한 소리도 점검 부탁드립니다."
+    }
+   ],
+   "voice_text": "야간 근무자 분들, 먼저 3번 프레스의 메인 실린더 근처 유압 오일 누유를 확인해주세요. 드립 트레이는 설치해 둔 상태입니다. 이어서 라인 A의 컨베이어 모터에서 나는 이상한 소리도 점검 부탁드립니다."
+  },
+  "voice": "Kore",
+  "audio_url": "/samples/mixed_noise-brief.wav",
+  "meta": {
+   "task": "brief",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1798,
+   "tts_model": "gemini-3.8-flash-tts",
+   "tts_ms": 4835
+  }
+ },
+ "quiz": {
+  "question": "교대 후 현장에 도착했습니다. 가장 먼저 무엇을 확인해야 합니까?",
+  "options": [
+   {
+    "text": "3번 프레스의 유압 오일 누유 상태를 확인한다",
+    "card_id": "c1"
+   },
+   {
+    "text": "라인 A의 컨베이어 모터 소음을 확인한다",
+    "card_id": "c2"
+   },
+   {
+    "text": "모든 장비의 전원 차단기를 내린다",
+    "card_id": null
+   }
+  ],
+  "correct_index": 0,
+  "explanation": "3번 프레스에서 유압 오일 누유가 있어요.",
+  "evidence_card_id": "c1"
+ },
+ "recurrence": {
+  "alerts": [
+   {
+    "card_id": "c1",
+    "equipment": "3번 프레스",
+    "symptom": "유압 오일 누유",
+    "shifts_in_row": 4,
+    "max_similarity": 0.876,
+    "evidence": [
+     {
+      "shift": "Day 1 · 06:00",
+      "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+      "similarity": 0.876
+     },
+     {
+      "shift": "Night 1 · 18:00",
+      "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+      "similarity": 0.876
+     },
+     {
+      "shift": "Day 2 · 06:00",
+      "quote": "Press 3 hydraulic oil leak is still open.",
+      "similarity": 0.876
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "transcribe": {
+   "model": "gemini-transcribe-1",
+   "ms": 586
+  },
+  "structure": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 985,
+   "task": "structure"
+  },
+  "questions": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1097,
+   "task": "questions"
+  },
+  "recurrence": {
+   "task": "recurrence",
+   "model": "gemini-embedding-2",
+   "ms": 331
+  },
+  "brief": {
+   "task": "brief",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1798,
+   "tts_model": "gemini-3.8-flash-tts",
+   "tts_ms": 4835
+  },
+  "quiz": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1158,
+   "task": "quiz"
+  }
+ }
+}

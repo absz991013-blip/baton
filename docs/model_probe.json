@@ -1,0 +1,97 @@
+{
+ "probed_at_kst": "2027-01-02 01:36",
+ "tier": "free",
+ "results": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "task": "text",
+   "ok": true,
+   "sec": 1.89,
+   "text": "OK"
+  },
+  {
+   "model": "gemini-3.5-flash",
+   "task": "text",
+   "ok": true,
+   "sec": 3.13,
+   "text": "OK"
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "task": "text",
+   "ok": false,
+   "sec": 43.7,
+   "error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+  },
+  {
+   "model": "gemini-helium",
+   "task": "text",
+   "ok": true,
+   "sec": 2.01,
+   "text": "OK"
+  },
+  {
+   "model": "gemini-4-helium",
+   "task": "text",
+   "ok": true,
+   "sec": 15.36,
+   "text": "OK"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "task": "text",
+   "ok": false,
+   "sec": 44.63,
+   "error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+  },
+  {
+   "model": "gemini-transcribe-1",
+   "task": "transcribe",
+   "ok": true,
+   "sec": 0.5,
+   "chars": 348,
+   "preview": "Night shift, this is day shift handing over. Conveyor two motor is running hot. The temper"
+  },
+  {
+   "model": "gemini-3.5-transcribe",
+   "task": "transcribe",
+   "ok": true,
+   "sec": 0.58,
+   "chars": 348,
+   "preview": "Night shift, this is day shift handing over. Conveyor two motor is running hot. The temper"
+  },
+  {
+   "model": "gemini-3.8-flash-tts",
+   "task": "tts",
+   "ok": true,
+   "sec": 2.85,
+   "mime": "audio/wav",
+   "bytes": 226640
+  },
+  {
+   "model": "gemini-3.8-flash-lite-tts",
+   "task": "tts",
+   "ok": true,
+   "sec": 2.26,
+   "mime": "audio/wav",
+   "bytes": 247280
+  },
+  {
+   "model": "gemini-embedding-2",
+   "task": "embedding",
+   "ok": true,
+   "sec": 0.34,
+   "dims": 3072,
+   "n": 2,
+   "cosine_en_ko": 0.876
+  },
+  {
+   "model": "gemini-decision-2",
+   "task": "decision",
+   "ok": true,
+   "sec": 0.77,
+   "choice": "wrong",
+   "confidence": 0.981
+  }
+ ]
+}

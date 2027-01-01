@@ -1,0 +1,44 @@
+{
+  "note": "Synthetic seed history for the Recurrence Radar: three earlier shifts that all carried the same Press 3 hydraulic oil leak. No real people or company data.",
+  "shifts": [
+    {
+      "id": "h1",
+      "label": "Day 1 · 06:00",
+      "order": 1,
+      "cards": [
+        {
+          "equipment": "Press 3",
+          "kind": "leak",
+          "symptom": "hydraulic oil leak near the main cylinder",
+          "quote": "Press 3 has a small hydraulic oil leak near the main cylinder."
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "label": "Night 1 · 18:00",
+      "order": 2,
+      "cards": [
+        {
+          "equipment": "Press 3",
+          "kind": "leak",
+          "symptom": "hydraulic oil leak near the main cylinder",
+          "quote": "Press 3 is still leaking hydraulic oil near the main cylinder."
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "label": "Day 2 · 06:00",
+      "order": 3,
+      "cards": [
+        {
+          "equipment": "Press 3",
+          "kind": "leak",
+          "symptom": "hydraulic oil leak near the main cylinder",
+          "quote": "Press 3 hydraulic oil leak is still open."
+        }
+      ]
+    }
+  ]
+}

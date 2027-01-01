@@ -1,0 +1,1024 @@
+{
+  "version": "1.0",
+  "note": "BatonBench: 23 synthetic shift-handover recordings (all voices are neural TTS, noise is ffmpeg-synthesised; no real people or company data).",
+  "history": "data/shift_history.json holds three prior synthetic shifts of the same Press 3 hydraulic oil leak, used as the recurrence baseline.",
+  "cases": [
+    {
+      "id": "E1",
+      "category": "clean_en",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Day shift handover. Press five has a coolant leak at the return pipe. I tightened the clamp and it is now closed. Line three is running normal.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "coolant",
+              "leak",
+              "clamp",
+              "press"
+            ],
+            "status": [
+              "closed"
+            ],
+            "severity": [
+              "medium",
+              "low",
+              "high"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 5",
+              "press five",
+              "press5"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "E2",
+      "category": "clean_en",
+      "voice": "en-US-JennyNeural",
+      "noise": "none",
+      "speech": "On Line B, the robot arm at station four is making a grinding noise. It started two hours ago and it is still open. Maintenance has not arrived yet.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "robot",
+              "grinding",
+              "noise",
+              "station"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "medium",
+              "high"
+            ],
+            "kind": [
+              "noise"
+            ],
+            "equipment_any": [
+              "robot"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "E3",
+      "category": "clean_en",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Forklift number two has a dead battery and will not start. I put it on charge and we are monitoring it. We are using forklift one in the meantime.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "battery",
+              "forklift",
+              "charge"
+            ],
+            "status": [
+              "monitoring",
+              "open"
+            ],
+            "severity": [
+              "low",
+              "medium"
+            ],
+            "kind": [
+              "electrical",
+              "other"
+            ],
+            "equipment_any": [
+              "forklift 2",
+              "forklift two",
+              "forklift number two",
+              "forklift2"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "K1",
+      "category": "clean_ko",
+      "voice": "ko-KR-InJoonNeural",
+      "noise": "none",
+      "speech": "주간조 인계합니다. 1번 컨베이어 벨트가 자꾸 미끄러져요. 아직 안 고쳐졌고 계속 문제가 있어요. 벨트 장력 조정은 해봤어요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "컨베이어",
+              "conveyor",
+              "벨트",
+              "belt",
+              "미끄러",
+              "slip"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "medium",
+              "high"
+            ],
+            "kind": [
+              "other",
+              "quality",
+              "jam"
+            ],
+            "equipment_any": [
+              "컨베이어",
+              "conveyor"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "K2",
+      "category": "clean_ko",
+      "voice": "ko-KR-SunHiNeural",
+      "noise": "none",
+      "speech": "3번 프레스 유압 호스에서 오일 누유가 있어요. 드립 트레이를 놓았고 아직 모니터링 중이에요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "프레스",
+              "press",
+              "오일",
+              "oil",
+              "누유",
+              "leak",
+              "호스",
+              "hose"
+            ],
+            "status": [
+              "monitoring",
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "M1",
+      "category": "mixed",
+      "voice": "ko-KR-InJoonNeural",
+      "noise": "hum",
+      "speech": "Night shift, 인계 시작합니다. Press 2에서 overload alarm이 떴어요. 아직 open이에요. Line 4는 normal running입니다.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "프레스",
+              "overload",
+              "오버로드",
+              "alarm",
+              "알람"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "medium",
+              "high"
+            ],
+            "kind": [
+              "electrical",
+              "other",
+              "jam"
+            ],
+            "equipment_any": [
+              "press 2",
+              "press two",
+              "press2",
+              "2번 프레스",
+              "2 번 프레스",
+              "두 번 프레스"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "M2",
+      "category": "mixed",
+      "voice": "ko-KR-SunHiNeural",
+      "noise": "hum",
+      "speech": "Line A conveyor motor에서 vibration이 심해요. Bearing 문제 같아요. 아직 안 고쳤고 오늘 중으로 확인 부탁해요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "conveyor",
+              "컨베이어",
+              "motor",
+              "모터",
+              "vibration",
+              "바이브레이션",
+              "bearing",
+              "베어링"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "medium",
+              "high"
+            ],
+            "kind": [
+              "vibration",
+              "noise",
+              "other"
+            ],
+            "equipment_any": [
+              "conveyor",
+              "컨베이어",
+              "motor",
+              "모터"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "N1",
+      "category": "noisy",
+      "voice": "en-US-GuyNeural",
+      "noise": "heavy",
+      "speech": "Press three is leaking oil near the hydraulic line. I put a drip tray there, but it is still open.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "leak",
+              "oil",
+              "hydraulic"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "N2",
+      "category": "noisy",
+      "voice": "en-US-JennyNeural",
+      "noise": "heavy",
+      "speech": "Station six welder is sparking and there is a burning smell. I stopped it and tagged it out. It is still open.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "welder",
+              "sparking",
+              "burning",
+              "station"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high"
+            ],
+            "kind": [
+              "electrical",
+              "other"
+            ],
+            "equipment_any": [
+              "welder",
+              "용접기"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "N3",
+      "category": "noisy",
+      "voice": "ko-KR-InJoonNeural",
+      "noise": "heavy",
+      "speech": "2번 프레스에서 이상한 소리가 나요. 계속 두드리는 소리예요. 아직 안 고쳤어요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "프레스",
+              "press",
+              "소리",
+              "noise",
+              "두드",
+              "knock"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "medium",
+              "high"
+            ],
+            "kind": [
+              "noise"
+            ],
+            "equipment_any": [
+              "press 2",
+              "press two",
+              "press2",
+              "2번 프레스",
+              "2 번 프레스",
+              "두 번 프레스"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "N4",
+      "category": "noisy",
+      "voice": "ko-KR-SunHiNeural",
+      "noise": "heavy",
+      "speech": "Compressor number one is overheating. 온도가 계속 올라가요. 아직 안 고쳤어요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "compressor",
+              "컴프레서",
+              "overheat",
+              "과열",
+              "온도",
+              "temperature"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "temperature",
+              "other"
+            ],
+            "equipment_any": [
+              "compressor",
+              "컴프레서"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "C1",
+      "category": "multi_issue",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Quick handover. Press four is leaking hydraulic oil and the clamp is loose. Also the guard door switch is flickering on and off. I did not touch anything yet.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 2,
+        "max_cards": 3,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "leak",
+              "hydraulic",
+              "clamp"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 4",
+              "press four",
+              "press4",
+              "4번 프레스",
+              "네 번 프레스"
+            ]
+          },
+          {
+            "match_words": [
+              "guard",
+              "door",
+              "switch",
+              "flicker"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "electrical",
+              "other"
+            ],
+            "equipment_any": [
+              "guard",
+              "door",
+              "switch",
+              "도어",
+              "스위치"
+            ]
+          },
+          {
+            "match_words": [
+              "clamp",
+              "loose",
+              "클램프"
+            ],
+            "equipment_any": [
+              "press 4",
+              "press four",
+              "press4",
+              "4번 프레스"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "other",
+              "vibration",
+              "jam",
+              "quality"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "C2",
+      "category": "multi_issue",
+      "voice": "ko-KR-InJoonNeural",
+      "noise": "none",
+      "speech": "인계할게요. 6번 프레스에서 소음이 나고 있어요. 그리고 같은 라인 컨베이어 모터가 과열되고 있어요. 둘 다 아직 안 고쳤어요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 2,
+        "max_cards": 3,
+        "cards": [
+          {
+            "match_words": [
+              "프레스",
+              "press",
+              "소음",
+              "noise"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "medium",
+              "high"
+            ],
+            "kind": [
+              "noise"
+            ],
+            "equipment_any": [
+              "press 6",
+              "press6",
+              "6번 프레스",
+              "육 번 프레스"
+            ]
+          },
+          {
+            "match_words": [
+              "컨베이어",
+              "conveyor",
+              "모터",
+              "motor",
+              "과열",
+              "overheat"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "temperature",
+              "other"
+            ],
+            "equipment_any": [
+              "conveyor",
+              "컨베이어",
+              "motor",
+              "모터"
+            ]
+          }
+        ],
+        "needs_questions": false,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "X1",
+      "category": "contradiction",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Press three oil leak is fixed, it is closed now. Wait, actually the same press three still has oil leaking. Leave it open.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 3,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "oil",
+              "leak"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "contradiction_flagged": true,
+        "needs_questions": false,
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "X2",
+      "category": "contradiction",
+      "voice": "ko-KR-SunHiNeural",
+      "noise": "none",
+      "speech": "3번 프레스 조치 완료했어요. 아, 근데 3번 프레스 아직 오일 새고 있어요. 계속 문제예요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 3,
+        "cards": [
+          {
+            "match_words": [
+              "프레스",
+              "press",
+              "오일",
+              "oil",
+              "누유",
+              "누출",
+              "leak",
+              "새고"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "contradiction_flagged": true,
+        "needs_questions": false,
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "Z1",
+      "category": "off_topic",
+      "voice": "en-US-JennyNeural",
+      "noise": "none",
+      "speech": "Did you see the football match last night? What a goal. By the way I am really hungry, let us order lunch at noon today.",
+      "expected": {
+        "has_handover": false,
+        "min_cards": 0,
+        "max_cards": 0,
+        "cards": []
+      }
+    },
+    {
+      "id": "Z2",
+      "category": "off_topic",
+      "voice": "en-US-GuyNeural",
+      "noise": "heavy",
+      "speech": "",
+      "expected": {
+        "has_handover": false,
+        "min_cards": 0,
+        "max_cards": 0,
+        "cards": []
+      }
+    },
+    {
+      "id": "R1",
+      "category": "recurrence",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Press three has a small hydraulic oil leak near the main cylinder. I wiped it and I am monitoring it.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "hydraulic",
+              "oil",
+              "leak",
+              "cylinder"
+            ],
+            "status": [
+              "monitoring",
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "R2",
+      "category": "recurrence",
+      "voice": "en-US-JennyNeural",
+      "noise": "hum",
+      "speech": "Press three is still leaking hydraulic oil near the main cylinder. I added a drip tray and it is still open.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "hydraulic",
+              "oil",
+              "leak",
+              "cylinder"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "R3",
+      "category": "recurrence",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Press three hydraulic oil leak is still open. The main cylinder seal is leaking, please check it.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "hydraulic",
+              "oil",
+              "leak",
+              "cylinder"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "R4",
+      "category": "recurrence",
+      "voice": "en-US-JennyNeural",
+      "noise": "none",
+      "speech": "Night shift handover. Press three still has a hydraulic oil leak near the main cylinder and it is still open. Also Line four is running normal.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "hydraulic",
+              "oil",
+              "leak",
+              "cylinder"
+            ],
+            "status": [
+              "open"
+            ],
+            "severity": [
+              "high",
+              "medium"
+            ],
+            "kind": [
+              "leak"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "expect_recurrence_alert": true
+      }
+    },
+    {
+      "id": "Q1",
+      "category": "question",
+      "voice": "en-US-GuyNeural",
+      "noise": "none",
+      "speech": "Press seven is making a strange noise. Anyway, that is all I have for you.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "press",
+              "noise",
+              "strange"
+            ],
+            "status": [
+              "open",
+              "monitoring"
+            ],
+            "severity": [
+              "medium",
+              "low",
+              "high"
+            ],
+            "kind": [
+              "noise",
+              "other"
+            ],
+            "equipment_any": [
+              "press 7",
+              "press seven",
+              "press7",
+              "7번 프레스",
+              "칠 번 프레스"
+            ]
+          }
+        ],
+        "needs_questions": true,
+        "expect_recurrence_alert": false
+      }
+    },
+    {
+      "id": "Q2",
+      "category": "question",
+      "voice": "ko-KR-SunHiNeural",
+      "noise": "none",
+      "speech": "3번 프레스에 문제가 생겼어요. 아직 상태는 잘 모르겠어요.",
+      "expected": {
+        "has_handover": true,
+        "min_cards": 1,
+        "max_cards": 2,
+        "cards": [
+          {
+            "match_words": [
+              "프레스",
+              "press",
+              "문제",
+              "problem",
+              "issue"
+            ],
+            "status": [
+              "open",
+              "monitoring"
+            ],
+            "severity": [
+              "medium",
+              "low",
+              "high"
+            ],
+            "kind": [
+              "other",
+              "noise",
+              "leak",
+              "jam"
+            ],
+            "equipment_any": [
+              "press 3",
+              "press three",
+              "press3",
+              "3번 프레스",
+              "3 번 프레스",
+              "삼 번 프레스",
+              "삼번 프레스",
+              "프레스 3"
+            ]
+          }
+        ],
+        "needs_questions": true,
+        "expect_recurrence_alert": false
+      }
+    }
+  ]
+}

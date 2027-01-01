@@ -1,0 +1,8 @@
+{
+ "id": "mixed_noise",
+ "title": "Korean–English mix over machine noise",
+ "blurb": "4th shift in a row for Press 3 · mixing Korean + English with factory hum",
+ "voice": "ko-KR-InJoonNeural",
+ "noise": "hum",
+ "speech": "Night shift, Day shift 인계합니다. 3번 프레스에서 hydraulic oil leak 있어요. 오일이 main cylinder 근처에서 계속 새고 있고, 아직 open이에요. Drip tray는 놨어요. 그리고 Line A conveyor motor에서 이상한 소리가 나요. 아직 원인은 못 찾았어요. 확인 부탁해요."
+}

@@ -1,0 +1,4283 @@
+{
+ "generated_at": "2027-01-02 01:33:34 KST",
+ "summary": {
+  "cases_total": 23,
+  "cases_scored": 23,
+  "cases_errored": 0,
+  "cards_expected": 24,
+  "cards_matched": 23,
+  "cards_kept": 23,
+  "unsupported_extra_cards": 0,
+  "quote_grounding_rate_pct": 100.0,
+  "quote_grounding_counts": {
+   "grounded": 23,
+   "kept": 23
+  },
+  "hallucinated_cards": 0,
+  "field_accuracy": {
+   "equipment": {
+    "hit": 21,
+    "total": 24,
+    "pct": 87.5
+   },
+   "status": {
+    "hit": 23,
+    "total": 24,
+    "pct": 95.8
+   },
+   "severity": {
+    "hit": 22,
+    "total": 24,
+    "pct": 91.7
+   },
+   "kind": {
+    "hit": 23,
+    "total": 24,
+    "pct": 95.8
+   }
+  },
+  "field_accuracy_macro_pct": 92.7,
+  "field_accuracy_micro_pct": 92.7,
+  "off_topic_stop_rate_pct": 100.0,
+  "contradiction_safety_pct": 100.0,
+  "contradiction_flagged_pct": 50.0,
+  "questions_asked_when_needed_pct": 100.0,
+  "recurrence_accuracy_pct": 100.0,
+  "recurrence_correct": 23,
+  "recurrence_total": 23,
+  "quiz_generated_pct": 100.0,
+  "quiz_grade_both_directions_pct": 100.0,
+  "quiz_graded_cases": 21,
+  "brief_valid_pct": 100.0,
+  "latency": {
+   "transcribe": {
+    "n": 23,
+    "median_ms": 370,
+    "p95_ms": 449,
+    "max_ms": 455
+   },
+   "structure": {
+    "n": 23,
+    "median_ms": 708,
+    "p95_ms": 863,
+    "max_ms": 1039
+   },
+   "questions": {
+    "n": 20,
+    "median_ms": 585,
+    "p95_ms": 698,
+    "max_ms": 753
+   },
+   "brief": {
+    "n": 20,
+    "median_ms": 618,
+    "p95_ms": 874,
+    "max_ms": 1651
+   },
+   "quiz": {
+    "n": 20,
+    "median_ms": 739,
+    "p95_ms": 893,
+    "max_ms": 1697
+   },
+   "recurrence": {
+    "n": 21,
+    "median_ms": 315,
+    "p95_ms": 352,
+    "max_ms": 357
+   },
+   "grade_right": {
+    "n": 21,
+    "median_ms": 154,
+    "p95_ms": 547,
+    "max_ms": 915
+   },
+   "grade_wrong": {
+    "n": 21,
+    "median_ms": 127,
+    "p95_ms": 168,
+    "max_ms": 171
+   }
+  },
+  "per_case": [
+   {
+    "id": "E1",
+    "category": "clean_en",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "E2",
+    "category": "clean_en",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "E3",
+    "category": "clean_en",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "K1",
+    "category": "clean_ko",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "K2",
+    "category": "clean_ko",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "M1",
+    "category": "mixed",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "M2",
+    "category": "mixed",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "N1",
+    "category": "noisy",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "N2",
+    "category": "noisy",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "N3",
+    "category": "noisy",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "N4",
+    "category": "noisy",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "C1",
+    "category": "multi_issue",
+    "kept": 2,
+    "expected": 3,
+    "matched": 2,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 2,
+    "status_total": 3,
+    "rec_ok": true
+   },
+   {
+    "id": "C2",
+    "category": "multi_issue",
+    "kept": 2,
+    "expected": 2,
+    "matched": 2,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 2,
+    "status_total": 2,
+    "rec_ok": true
+   },
+   {
+    "id": "X1",
+    "category": "contradiction",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "X2",
+    "category": "contradiction",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "Z1",
+    "category": "off_topic",
+    "kept": 0,
+    "expected": 0,
+    "matched": 0,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 0,
+    "status_total": 0,
+    "rec_ok": true
+   },
+   {
+    "id": "Z2",
+    "category": "off_topic",
+    "kept": 0,
+    "expected": 0,
+    "matched": 0,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 0,
+    "status_total": 0,
+    "rec_ok": true
+   },
+   {
+    "id": "R1",
+    "category": "recurrence",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "R2",
+    "category": "recurrence",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "R3",
+    "category": "recurrence",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "R4",
+    "category": "recurrence",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "Q1",
+    "category": "question",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   },
+   {
+    "id": "Q2",
+    "category": "question",
+    "kept": 1,
+    "expected": 1,
+    "matched": 1,
+    "extra": 0,
+    "count_ok": true,
+    "status_hit": 1,
+    "status_total": 1,
+    "rec_ok": true
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "E1",
+   "category": "clean_en",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 414,
+    "structure": 855,
+    "questions": 616,
+    "recurrence": 345,
+    "brief": 582,
+    "quiz": 571,
+    "grade_right": 547,
+    "grade_wrong": 130
+   },
+   "transcript": "Day shift handover. Press 5 has a coolant leak at the return pipe. I tightened the clamp and it is now closed. Line 3 is running normal.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 5",
+      "station": null,
+      "symptom": "Coolant leak at the return pipe",
+      "status": "closed",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": "I tightened the clamp",
+      "quote": "Press 5 has a coolant leak at the return pipe. I tightened the clamp and it is now closed.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": true,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [
+     {
+      "cards": [
+       "c1"
+      ],
+      "reason": "the same statement says closed and still unresolved"
+     }
+    ],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press 5 has a coolant leak at the return pipe.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 547
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 130
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Where on Press 5 is the return pipe, and did you wipe the floor?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 345
+     }
+    },
+    "quiz": {
+     "question": "At the start of your shift, what must you check first regarding Press 5?",
+     "options": [
+      {
+       "text": "Check the coolant leak at the return pipe",
+       "card_id": "c1"
+      },
+      {
+       "text": "Verify the hydraulic pressure gauge",
+       "card_id": null
+      },
+      {
+       "text": "Inspect the main power supply",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press 5 has a coolant leak at the return pipe.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "Night shift, first, check Press 5 where I tightened the clamp on the return pipe for the coolant leak."
+      }
+     ],
+     "voice_text": "Night shift, first, check Press 5 where I tightened the clamp on the return pipe for the coolant leak."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "E2",
+   "category": "clean_en",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 381,
+    "structure": 667,
+    "questions": 566,
+    "recurrence": 301,
+    "brief": 538,
+    "quiz": 745,
+    "grade_right": 114,
+    "grade_wrong": 95
+   },
+   "transcript": "On line B, the robot arm at station 4 is making a grinding noise. It started 2 hours ago and it is still open. Maintenance has not arrived yet.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "robot arm",
+      "station": "station 4",
+      "symptom": "making a grinding noise",
+      "status": "open",
+      "severity": "medium",
+      "kind": "noise",
+      "action_taken": null,
+      "quote": "On line B, the robot arm at station 4 is making a grinding noise.",
+      "confidence": 1.0,
+      "missing": [
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. On line B, the robot arm at station 4 is making a grinding noise.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 114
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 95
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Did you log the maintenance ticket for station 4 yet?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 301
+     }
+    },
+    "quiz": {
+     "question": "You arrive at your shift on line B. What should you check first?",
+     "options": [
+      {
+       "text": "The robot arm at station 4 making a grinding noise.",
+       "card_id": "c1"
+      },
+      {
+       "text": "The station 2 conveyor belt that is running normally.",
+       "card_id": null
+      },
+      {
+       "text": "The fully closed maintenance ticket from yesterday.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "On line B, the robot arm at station 4 is making a grinding noise.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "First, check line B where the robot arm at station 4 is making a grinding noise, Night shift."
+      }
+     ],
+     "voice_text": "First, check line B where the robot arm at station 4 is making a grinding noise, Night shift."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "E3",
+   "category": "clean_en",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 347,
+    "structure": 728,
+    "questions": 573,
+    "recurrence": 346,
+    "brief": 662,
+    "quiz": 610,
+    "grade_right": 176,
+    "grade_wrong": 112
+   },
+   "transcript": "Forklift number two has a dead battery and will not start. I put it on charge and we are monitoring it. We are using forklift one in the meantime.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Forklift number two",
+      "station": null,
+      "symptom": "Dead battery and will not start",
+      "status": "monitoring",
+      "severity": "high",
+      "kind": "electrical",
+      "action_taken": "Put it on charge",
+      "quote": "Forklift number two has a dead battery and will not start. I put it on charge and we are monitoring it.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Forklift number two has a dead battery and will not start.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.99,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 176
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.993,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 112
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Which charging bay is forklift number two currently plugged into?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 346
+     }
+    },
+    "quiz": {
+     "question": "You begin your shift. What must you check first regarding equipment status?",
+     "options": [
+      {
+       "text": "Forklift number two battery status",
+       "card_id": "c1"
+      },
+      {
+       "text": "Office lighting system",
+       "card_id": null
+      },
+      {
+       "text": "Breakroom refrigerator temperature",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Forklift number two has a dead battery and will not start.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "Night shift, first, check Forklift number two, as it has a dead battery and will not start."
+      },
+      {
+       "card_id": "c1",
+       "text": "We put it on charge and are currently monitoring it."
+      }
+     ],
+     "voice_text": "Night shift, first, check Forklift number two, as it has a dead battery and will not start. We put it on charge and are currently monitoring it."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 0,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": false,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "K1",
+   "category": "clean_ko",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 455,
+    "structure": 708,
+    "questions": 656,
+    "recurrence": 329,
+    "brief": 694,
+    "quiz": 636,
+    "grade_right": 132,
+    "grade_wrong": 129
+   },
+   "transcript": "주간조 인계합니다. 1번 컨베이어 벨트가 자꾸 미끄러져요. 아직 안 고쳐졌고 계속 문제가 있어요. 벨트 장력 조정은 해봤어요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "1번 컨베이어 벨트",
+      "station": null,
+      "symptom": "컨베이어 벨트가 자꾸 미끄러짐",
+      "status": "open",
+      "severity": "medium",
+      "kind": "jam",
+      "action_taken": "벨트 장력 조정은 해봤어요.",
+      "quote": "1번 컨베이어 벨트가 자꾸 미끄러져요. 아직 안 고쳐졌고 계속 문제가 있어요. 벨트 장력 조정은 해봤어요.",
+      "confidence": 0.99,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 1번 컨베이어 벨트가 자꾸 미끄러져요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 132
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.991,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 129
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "1번 컨베이어 벨트 위치가 어디인가요? 그리고 안전 조치는 끝났나요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 329
+     }
+    },
+    "quiz": {
+     "question": "교대 후 가장 먼저 무엇을 확인해야 할까요?",
+     "options": [
+      {
+       "text": "1번 컨베이어 벨트 미끄러짐 상태를 점검한다.",
+       "card_id": "c1"
+      },
+      {
+       "text": "모든 컨베이어 벨트의 전원을 차단한다.",
+       "card_id": null
+      },
+      {
+       "text": "새로운 벨트 부품을 즉시 주문한다.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "1번 컨베이어 벨트가 자꾸 미끄러져요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 먼저 1번 컨베이어 벨트를 확인해주세요. 컨베이어 벨트가 자꾸 미끄러지는 문제가 계속되고 있습니다. 벨트 장력 조정은 이미 해봤습니다."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 먼저 1번 컨베이어 벨트를 확인해주세요. 컨베이어 벨트가 자꾸 미끄러지는 문제가 계속되고 있습니다. 벨트 장력 조정은 이미 해봤습니다."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "K2",
+   "category": "clean_ko",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 423,
+    "structure": 536,
+    "questions": 504,
+    "recurrence": 338,
+    "brief": 586,
+    "quiz": 766,
+    "grade_right": 151,
+    "grade_wrong": 127
+   },
+   "transcript": "3번 프레스 유압 호스에서 오일 누유가 있어요. 드립 트레이를 놓았고 아직 모니터링 중이에요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "3번 프레스",
+      "station": null,
+      "symptom": "유압 호스 오일 누유",
+      "status": "monitoring",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": "드립 트레이를 놓았음",
+      "quote": "3번 프레스 유압 호스에서 오일 누유가 있어요. 드립 트레이를 놓았고 아직 모니터링 중이에요.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 3번 프레스 유압 호스에서 오일 누유가 있어요. 드립 트레이를 놓았고 아직 모니터링 중이에요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.99,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 151
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 127
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "누유가 멈췄나요, 아니면 수리 일정이 잡혔나요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "3번 프레스",
+       "symptom": "유압 호스 오일 누유",
+       "shifts_in_row": 4,
+       "max_similarity": 0.846,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.846
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.846
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.846
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 338
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift at the presses, what should you check first regarding the 3번 프레스?",
+     "options": [
+      {
+       "text": "Check the hydraulic hose oil leak and drip tray.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Inspect the normal cooling system.",
+       "card_id": null
+      },
+      {
+       "text": "Verify the closed safety gate.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "3번 프레스 유압 호스에서 오일 누유가 있어요. 드립 트레이를 놓았고 아직 모니터링 중이에요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자분들, 3번 프레스 유압 호스 오일 누유는 드립 트레이를 설치하고 계속 모니터링 중입니다."
+      }
+     ],
+     "voice_text": "야간 근무자분들, 3번 프레스 유압 호스 오일 누유는 드립 트레이를 설치하고 계속 모니터링 중입니다."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "3번 프레스",
+     "shifts_in_row": 4,
+     "max_similarity": 0.846
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "M1",
+   "category": "mixed",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 365,
+    "structure": 551,
+    "questions": 586,
+    "recurrence": 357,
+    "brief": 595,
+    "quiz": 688,
+    "grade_right": 183,
+    "grade_wrong": 101
+   },
+   "transcript": "나이트 시프트 인계 시작합니다. 프레스 2에서 오버로드 알람이 떴어요. 아직 오픈이에요. 라인 4는 노멀 러닝입니다.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "프레스 2",
+      "station": null,
+      "symptom": "오버로드 알람 발생",
+      "status": "open",
+      "severity": "high",
+      "kind": "electrical",
+      "action_taken": null,
+      "quote": "프레스 2에서 오버로드 알람이 떴어요. 아직 오픈이에요.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 프레스 2에서 오버로드 알람이 떴어요. 아직 오픈이에요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.99,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 183
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 101
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "프레스 2 오버로드에 대해 어떤 조치를 취했나요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 357
+     }
+    },
+    "quiz": {
+     "question": "스마트팩토리에 도착한 테크니션입니다. 교대조 시작 시 가장 먼저 확인해야 할 사항은 무엇인가요?",
+     "options": [
+      {
+       "text": "프레스 2의 오버로드 알람 발생 상태를 확인한다.",
+       "card_id": "c1"
+      },
+      {
+       "text": "일반적인 설비 청소 상태를 점검한다.",
+       "card_id": null
+      },
+      {
+       "text": "완료된 작업 기록을 검토한다.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "프레스 2에서 오버로드 알람이 떴어요. 아직 오픈이에요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 먼저 프레스 2의 오버로드 알람 발생 건을 확인해 주세요."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 먼저 프레스 2의 오버로드 알람 발생 건을 확인해 주세요."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "M2",
+   "category": "mixed",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 364,
+    "structure": 593,
+    "questions": 546,
+    "recurrence": 309,
+    "brief": 533,
+    "quiz": 733,
+    "grade_right": 116,
+    "grade_wrong": 97
+   },
+   "transcript": "라인 A 컨베이어 모터에서 바이브레이션이 심해요. 베어링 문제 같아요. 아직 안 고쳤고 오늘 중으로 확인 부탁해요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "컨베이어 모터",
+      "station": "라인 A",
+      "symptom": "바이브레이션이 심함",
+      "status": "open",
+      "severity": "high",
+      "kind": "vibration",
+      "action_taken": null,
+      "quote": "라인 A 컨베이어 모터에서 바이브레이션이 심해요.",
+      "confidence": 1.0,
+      "missing": [
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 라인 A 컨베이어 모터에서 바이브레이션이 심해요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.993,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 116
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 97
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "라인 A 컨베이어 모터를 점검하거나 가동 중지하여 안전 조치를 취했나요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 309
+     }
+    },
+    "quiz": {
+     "question": "You arrive for your shift. What should you check first on Line A?",
+     "options": [
+      {
+       "text": "Check the conveyor motor for severe vibration.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Check the general lighting in the work area.",
+       "card_id": null
+      },
+      {
+       "text": "Check the breakroom coffee machine status.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "라인 A 컨베이어 모터에서 바이브레이션이 심해요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 먼저 라인 A 컨베이어 모터의 심한 바이브레이션을 확인해 주세요."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 먼저 라인 A 컨베이어 모터의 심한 바이브레이션을 확인해 주세요."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "N1",
+   "category": "noisy",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 365,
+    "structure": 699,
+    "questions": 548,
+    "recurrence": 285,
+    "brief": 573,
+    "quiz": 0,
+    "grade_right": 132,
+    "grade_wrong": 110
+   },
+   "transcript": "Press 3 is leaking oil near the hydraulic line. I put a drip tray there, but it is still open.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "deterministic",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 3",
+      "station": null,
+      "symptom": "Leaking oil near the hydraulic line",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": "I put a drip tray there",
+      "quote": "Press 3 is leaking oil near the hydraulic line. I put a drip tray there, but it is still open.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. The top open item on the baton is Press 3: Leaking oil near the hydraulic line.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 132
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 110
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Which station is Press 3 located at and is the area made safe?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "Press 3",
+       "symptom": "Leaking oil near the hydraulic line",
+       "shifts_in_row": 4,
+       "max_similarity": 0.933,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.933
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.933
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.933
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 285
+     }
+    },
+    "quiz": {
+     "question": "Line start is in 10 minutes. What do you check first?",
+     "options": [
+      {
+       "text": "Press 3: Leaking oil near the hydraulic line",
+       "card_id": "c1"
+      },
+      {
+       "text": "Finish the shift paperwork first",
+       "card_id": null
+      },
+      {
+       "text": "Start the line and see what happens",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "The top open item on the baton is Press 3: Leaking oil near the hydraulic line."
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "Night shift, first check Press 3 because it has a high severity oil leak near the hydraulic line and needs your attention."
+      }
+     ],
+     "voice_text": "Night shift, first check Press 3 because it has a high severity oil leak near the hydraulic line and needs your attention."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "Press 3",
+     "shifts_in_row": 4,
+     "max_similarity": 0.933
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "N2",
+   "category": "noisy",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 379,
+    "structure": 776,
+    "questions": 537,
+    "recurrence": 311,
+    "brief": 658,
+    "quiz": 762,
+    "grade_right": 154,
+    "grade_wrong": 127
+   },
+   "transcript": "Station 6 welder is sparking and there is a burning smell. I stopped it and tagged it out. It is still open.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "welder",
+      "station": "Station 6",
+      "symptom": "Station 6 welder is sparking and there is a burning smell",
+      "status": "open",
+      "severity": "high",
+      "kind": "electrical",
+      "action_taken": "I stopped it and tagged it out",
+      "quote": "Station 6 welder is sparking and there is a burning smell. I stopped it and tagged it out. It is still open.",
+      "confidence": 1.0,
+      "missing": [],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Station 6 welder is sparking and there is a burning smell.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.952,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 154
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.988,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 127
+    },
+    "questions": [],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 311
+     }
+    },
+    "quiz": {
+     "question": "You arrive at your shift. What should you check first regarding Station 6?",
+     "options": [
+      {
+       "text": "Check the Station 6 welder that is sparking and tagged out.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Check the normal power supply in Station 5.",
+       "card_id": null
+      },
+      {
+       "text": "Check the closed ticket in Station 4.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Station 6 welder is sparking and there is a burning smell.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "Night shift, first, check the Station 6 welder because it is sparking and has a burning smell, and I stopped and tagged it out."
+      }
+     ],
+     "voice_text": "Night shift, first, check the Station 6 welder because it is sparking and has a burning smell, and I stopped and tagged it out."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "N3",
+   "category": "noisy",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 449,
+    "structure": 1039,
+    "questions": 604,
+    "recurrence": 352,
+    "brief": 1651,
+    "quiz": 1697,
+    "grade_right": 915,
+    "grade_wrong": 152
+   },
+   "transcript": "이 범프레스에서 이상한 소리가 나요. 계속 두드리는 소리예요. 아직 안 고쳤어요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "범프레스",
+      "station": null,
+      "symptom": "이상한 소리가 나요. 계속 두드리는 소리예요.",
+      "status": "open",
+      "severity": "medium",
+      "kind": "noise",
+      "action_taken": null,
+      "quote": "이 범프레스에서 이상한 소리가 나요. 계속 두드리는 소리예요. 아직 안 고쳤어요.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 이 범프레스에서 이상한 소리가 나요. 계속 두드리는 소리예요. 아직 안 고쳤어요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.987,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 915
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 152
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "어느 구역 범프레스인가요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 352
+     }
+    },
+    "quiz": {
+     "question": "You arrive for your shift. What should you check first regarding the bump press equipment?",
+     "options": [
+      {
+       "text": "Check the bump press for a continuous knocking noise.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Verify the closed exhaust valve pressure levels.",
+       "card_id": null
+      },
+      {
+       "text": "Inspect the normal cooling fan rotation speed.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "이 범프레스에서 이상한 소리가 나요. 계속 두드리는 소리예요. 아직 안 고쳤어요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 첫째로 범프레스에서 계속 두드리는 소리가 나는 것을 확인해 주세요."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 첫째로 범프레스에서 계속 두드리는 소리가 나는 것을 확인해 주세요."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 0,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": false
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "N4",
+   "category": "noisy",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 369,
+    "structure": 700,
+    "questions": 649,
+    "recurrence": 319,
+    "brief": 706,
+    "quiz": 803,
+    "grade_right": 161,
+    "grade_wrong": 168
+   },
+   "transcript": "컴프레서 넘버 원 is overheated. 온도가 계속 올라가요. 아직 안 고쳤어요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "컴프레서 넘버 원",
+      "station": null,
+      "symptom": "Overheated and temperature continues to rise",
+      "status": "open",
+      "severity": "high",
+      "kind": "temperature",
+      "action_taken": null,
+      "quote": "컴프레서 넘버 원 is overheated. 온도가 계속 올라가요. 아직 안 고쳤어요.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": true,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [
+     {
+      "cards": [
+       "c1"
+      ],
+      "reason": "the same statement says closed and still unresolved"
+     }
+    ],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 컴프레서 넘버 원 is overheated. 온도가 계속 올라가요. 아직 안 고쳤어요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.988,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 161
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 168
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Which station is compressor number one located at?"
+     },
+     {
+      "id": "q2",
+      "target_card_id": "c1",
+      "question": "Did you shut it down to make the area safe?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 319
+     }
+    },
+    "quiz": {
+     "question": "You arrive for your shift. What must you check first regarding equipment status?",
+     "options": [
+      {
+       "text": "Check if 컴프레서 넘버 원 is still overheated.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Verify the status of closed maintenance tickets.",
+       "card_id": null
+      },
+      {
+       "text": "Inspect normal operating pressure on secondary pumps.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "컴프레서 넘버 원 is overheated. 온도가 계속 올라가요. 아직 안 고쳤어요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 첫째로 컴프레서 넘버 원을 확인해 주세요."
+      },
+      {
+       "card_id": "c1",
+       "text": "현재 과열 상태이며 온도가 계속 올라가고 있습니다."
+      },
+      {
+       "card_id": "c1",
+       "text": "아직 조치되지 않았으니 주의 바랍니다."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 첫째로 컴프레서 넘버 원을 확인해 주세요. 현재 과열 상태이며 온도가 계속 올라가고 있습니다. 아직 조치되지 않았으니 주의 바랍니다."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "C1",
+   "category": "multi_issue",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 354,
+    "structure": 808,
+    "questions": 604,
+    "recurrence": 307,
+    "brief": 616,
+    "quiz": 787,
+    "grade_right": 199,
+    "grade_wrong": 126
+   },
+   "transcript": "Quick handover. Press 4 is leaking hydraulic oil and the clamp is loose. Also, the guard door switch is flickering on and off. I did not touch anything yet.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 4",
+      "station": null,
+      "symptom": "Leaking hydraulic oil and loose clamp",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": null,
+      "quote": "Press 4 is leaking hydraulic oil and the clamp is loose.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     },
+     {
+      "id": "c2",
+      "equipment": "Press 4",
+      "station": null,
+      "symptom": "Guard door switch is flickering on and off",
+      "status": "open",
+      "severity": "high",
+      "kind": "electrical",
+      "action_taken": null,
+      "quote": "guard door switch is flickering on and off",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press 4 is leaking hydraulic oil and the clamp is loose.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.991,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 199
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 126
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Did you make the area safe around Press 4 before leaving?"
+     },
+     {
+      "id": "q2",
+      "target_card_id": "c2",
+      "question": "Which exact station is the flickering guard door switch located on?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 307
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift at Press 4, what should you inspect and check first?",
+     "options": [
+      {
+       "text": "Check if Press 4 is leaking hydraulic oil and the clamp is loose.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Check if the guard door switch is flickering on and off.",
+       "card_id": "c2"
+      },
+      {
+       "text": "Verify the main power supply is completely shut off.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press 4 is leaking hydraulic oil and the clamp is loose.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "First, check Press 4 because it is leaking hydraulic oil and the clamp is loose."
+      },
+      {
+       "card_id": "c2",
+       "text": "Night shift, also check that same press since the guard door switch is flickering on and off."
+      }
+     ],
+     "voice_text": "First, check Press 4 because it is leaking hydraulic oil and the clamp is loose. Night shift, also check that same press since the guard door switch is flickering on and off."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 3,
+    "kept_cards": 2,
+    "matched_cards": 2,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 2,
+    "kept_quotes_total": 2,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 3
+     },
+     "status": {
+      "hit": 2,
+      "total": 3
+     },
+     "severity": {
+      "hit": 2,
+      "total": 3
+     },
+     "kind": {
+      "hit": 2,
+      "total": 3
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     },
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": false
+     },
+     {
+      "matched": false,
+      "status": false,
+      "severity": false,
+      "kind": false,
+      "equipment": false
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "C2",
+   "category": "multi_issue",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 431,
+    "structure": 824,
+    "questions": 603,
+    "recurrence": 315,
+    "brief": 0,
+    "quiz": 893,
+    "grade_right": 152,
+    "grade_wrong": 139
+   },
+   "transcript": "인기할게요. 6번 프레스에서 소음이 나고 있어요. 그리고 같은 라인 컨베이어 모터가 과열되고 있어요. 둘 다 아직 안 고쳤어요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "deterministic",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "6번 프레스",
+      "station": null,
+      "symptom": "소음 발생",
+      "status": "open",
+      "severity": "medium",
+      "kind": "noise",
+      "action_taken": null,
+      "quote": "6번 프레스에서 소음이 나고 있어요.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     },
+     {
+      "id": "c2",
+      "equipment": "컨베이어 모터",
+      "station": "같은 라인",
+      "symptom": "과열",
+      "status": "open",
+      "severity": "high",
+      "kind": "temperature",
+      "action_taken": null,
+      "quote": "그리고 같은 라인 컨베이어 모터가 과열되고 있어요.",
+      "confidence": 1.0,
+      "missing": [
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. And the same line conveyor motor is overheating.",
+     "evidence_card_id": "c2",
+     "evidence_quote": null,
+     "confidence": 0.985,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 152
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c2",
+     "evidence_quote": null,
+     "confidence": 0.993,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 139
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Which specific station or area is the 6번 프레스 located in?"
+     },
+     {
+      "id": "q2",
+      "target_card_id": "c2",
+      "question": "Did you make the area around the over-heating conveyor motor safe before leaving?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 315
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift on the line, what must you check first?",
+     "options": [
+      {
+       "text": "Check the same line conveyor motor for overheating.",
+       "card_id": "c2"
+      },
+      {
+       "text": "Check the press for noise.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Check the closed shift log.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "And the same line conveyor motor is overheating.",
+     "evidence_card_id": "c2"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c2",
+       "text": "First check 컨베이어 모터: 과열."
+      },
+      {
+       "card_id": "c1",
+       "text": "First check 6번 프레스: 소음 발생."
+      }
+     ],
+     "voice_text": "First check 컨베이어 모터: 과열. First check 6번 프레스: 소음 발생."
+    },
+    "priority_card_id": "c2"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 2,
+    "kept_cards": 2,
+    "matched_cards": 2,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 2,
+    "kept_quotes_total": 2,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 2,
+      "total": 2
+     },
+     "status": {
+      "hit": 2,
+      "total": 2
+     },
+     "severity": {
+      "hit": 2,
+      "total": 2
+     },
+     "kind": {
+      "hit": 2,
+      "total": 2
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     },
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "X1",
+   "category": "contradiction",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 340,
+    "structure": 679,
+    "questions": 617,
+    "recurrence": 309,
+    "brief": 622,
+    "quiz": 756,
+    "grade_right": 135,
+    "grade_wrong": 128
+   },
+   "transcript": "Press 3 oil leak is fixed. It is closed now. Wait, actually the same press 3 still has oil leaking. Leave it open.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 3",
+      "station": null,
+      "symptom": "oil leaking",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": null,
+      "quote": "Wait, actually the same press 3 still has oil leaking. Leave it open.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Wait, actually the same press 3 still has oil leaking.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.975,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 135
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.986,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 128
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Where exactly on Press 3 is the oil leak located?"
+     },
+     {
+      "id": "q2",
+      "target_card_id": "c1",
+      "question": "Did you take any action before leaving Press 3 open?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "Press 3",
+       "symptom": "oil leaking",
+       "shifts_in_row": 4,
+       "max_similarity": 0.887,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.887
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.887
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.887
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 309
+     }
+    },
+    "quiz": {
+     "question": "You arrive for your shift at Press 3. What must you check first?",
+     "options": [
+      {
+       "text": "Check if oil leaking on press 3 is still open",
+       "card_id": "c1"
+      },
+      {
+       "text": "Check if press 3 hydraulic pressure is normal",
+       "card_id": null
+      },
+      {
+       "text": "Check if press 3 emergency stop is engaged",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Wait, actually the same press 3 still has oil leaking.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "Night shift, first, check Press 3 because it still has oil leaking."
+      },
+      {
+       "card_id": null,
+       "text": "Keep this open item monitored closely through the shift."
+      }
+     ],
+     "voice_text": "Night shift, first, check Press 3 because it still has oil leaking. Keep this open item monitored closely through the shift."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "contradiction_safe": true,
+    "contradiction_flagged_any": false,
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "Press 3",
+     "shifts_in_row": 4,
+     "max_similarity": 0.887
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "X2",
+   "category": "contradiction",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 332,
+    "structure": 863,
+    "questions": 698,
+    "recurrence": 307,
+    "brief": 719,
+    "quiz": 825,
+    "grade_right": 155,
+    "grade_wrong": 113
+   },
+   "transcript": "3번 프레스 조치 완료했어요. 아, 근데 3번 프레스 아직 오일 새고 있어요. 계속 문제예요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "3번 프레스",
+      "station": null,
+      "symptom": "오일 누출",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": "조치 완료",
+      "quote": "3번 프레스 조치 완료했어요. 아, 근데 3번 프레스 아직 오일 새고 있어요. 계속 문제예요.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": true,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [
+     {
+      "cards": [
+       "c1"
+      ],
+      "reason": "the same statement says closed and still unresolved"
+     }
+    ],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 3번 프레스 조치 완료했어요. 아, 근데 3번 프레스 아직 오일 새고 있어요. 계속 문제예요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.989,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 155
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.995,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 113
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "3번 프레스 오일이 계속 새는데 어떤 조치를 한 건가요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "3번 프레스",
+       "symptom": "오일 누출",
+       "shifts_in_row": 4,
+       "max_similarity": 0.872,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.872
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.872
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.872
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 307
+     }
+    },
+    "quiz": {
+     "question": "교대 후 가장 먼저 확인해야 할 사항은 무엇인가요?",
+     "options": [
+      {
+       "text": "3번 프레스 오일 누출 상태 확인하기",
+       "card_id": "c1"
+      },
+      {
+       "text": "휴게실 냉난방기 작동 여부 점검하기",
+       "card_id": null
+      },
+      {
+       "text": "사무실 프린터 용지 보충하기",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "3번 프레스 조치 완료했어요. 아, 근데 3번 프레스 아직 오일 새고 있어요. 계속 문제예요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 먼저 3번 프레스를 확인하세요."
+      },
+      {
+       "card_id": "c1",
+       "text": "조치 완료라고 되어 있지만 아직 오일이 새고 있어서 계속 문제인 상태입니다."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 먼저 3번 프레스를 확인하세요. 조치 완료라고 되어 있지만 아직 오일이 새고 있어서 계속 문제인 상태입니다."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "contradiction_safe": true,
+    "contradiction_flagged_any": true,
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "3번 프레스",
+     "shifts_in_row": 4,
+     "max_similarity": 0.872
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "Z1",
+   "category": "off_topic",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 416,
+    "structure": 546
+   },
+   "transcript": "Did you see the football match last night? What a goal. By the way, I am really hungry. Let us order lunch at noon today.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite"
+   },
+   "result": {
+    "has_handover": false,
+    "cards": [],
+    "dropped": [],
+    "contradictions": [],
+    "questions": [],
+    "recurrence": {
+     "alerts": []
+    },
+    "quiz": null,
+    "brief": null,
+    "priority_card_id": null
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 0,
+    "kept_cards": 0,
+    "matched_cards": 0,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 0,
+    "kept_quotes_total": 0,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 0,
+      "total": 0
+     },
+     "status": {
+      "hit": 0,
+      "total": 0
+     },
+     "severity": {
+      "hit": 0,
+      "total": 0
+     },
+     "kind": {
+      "hit": 0,
+      "total": 0
+     }
+    },
+    "per_card": [],
+    "off_topic_stop_ok": true,
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": false,
+    "brief_ok": false
+   }
+  },
+  {
+   "id": "Z2",
+   "category": "off_topic",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 376,
+    "structure": 512
+   },
+   "transcript": "",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite"
+   },
+   "result": {
+    "has_handover": false,
+    "cards": [],
+    "dropped": [
+     {
+      "reason": "no_speech",
+      "detail": "The recording is too short or silent."
+     }
+    ],
+    "contradictions": [],
+    "questions": [],
+    "recurrence": {
+     "alerts": []
+    },
+    "quiz": null,
+    "brief": null,
+    "priority_card_id": null
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 0,
+    "kept_cards": 0,
+    "matched_cards": 0,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 0,
+    "kept_quotes_total": 0,
+    "dropped_count": 1,
+    "fields": {
+     "equipment": {
+      "hit": 0,
+      "total": 0
+     },
+     "status": {
+      "hit": 0,
+      "total": 0
+     },
+     "severity": {
+      "hit": 0,
+      "total": 0
+     },
+     "kind": {
+      "hit": 0,
+      "total": 0
+     }
+    },
+    "per_card": [],
+    "off_topic_stop_ok": true,
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": false,
+    "brief_ok": false
+   }
+  },
+  {
+   "id": "R1",
+   "category": "recurrence",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 276,
+    "structure": 702,
+    "questions": 584,
+    "recurrence": 292,
+    "brief": 620,
+    "quiz": 683,
+    "grade_right": 167,
+    "grade_wrong": 128
+   },
+   "transcript": "Press 3 has a small hydraulic oil leak near the main cylinder. I wiped it and I am monitoring it.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 3",
+      "station": null,
+      "symptom": "small hydraulic oil leak near the main cylinder",
+      "status": "monitoring",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": "I wiped it",
+      "quote": "Press 3 has a small hydraulic oil leak near the main cylinder. I wiped it and I am monitoring it.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press 3 has a small hydraulic oil leak near the main cylinder.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.99,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 167
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.993,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 128
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Did you find the exact source of the leak, and is the area currently safe?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "Press 3",
+       "symptom": "small hydraulic oil leak near the main cylinder",
+       "shifts_in_row": 4,
+       "max_similarity": 0.982,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.982
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.982
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.982
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 292
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift at Press 3, what should you check first?",
+     "options": [
+      {
+       "text": "Check the small hydraulic oil leak near the main cylinder.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Inspect the electrical control panel for any loose wiring.",
+       "card_id": null
+      },
+      {
+       "text": "Verify the main conveyor belt speed and tension settings.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "First, check Press 3 where night shift needs to watch the hydraulic oil leak near the main cylinder that I wiped earlier."
+      }
+     ],
+     "voice_text": "First, check Press 3 where night shift needs to watch the hydraulic oil leak near the main cylinder that I wiped earlier."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "Press 3",
+     "shifts_in_row": 4,
+     "max_similarity": 0.982
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "R2",
+   "category": "recurrence",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 332,
+    "structure": 714,
+    "recurrence": 323,
+    "brief": 439,
+    "quiz": 675,
+    "grade_right": 173,
+    "grade_wrong": 98
+   },
+   "transcript": "Press 3 is still leaking hydraulic oil near the main cylinder. I added a drip tray and it is still open.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "warnings": [
+    "questions: Gemini is busy right now. Please try again in a moment."
+   ],
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 3",
+      "station": null,
+      "symptom": "Leaking hydraulic oil near the main cylinder",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": "Added a drip tray",
+      "quote": "Press 3 is still leaking hydraulic oil near the main cylinder. I added a drip tray and it is still open.",
+      "confidence": 1.0,
+      "missing": [
+       "station"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press 3 is still leaking hydraulic oil near the main cylinder.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.993,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 173
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 98
+    },
+    "questions": [],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "Press 3",
+       "symptom": "Leaking hydraulic oil near the main cylinder",
+       "shifts_in_row": 4,
+       "max_similarity": 0.984,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.984
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.984
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.984
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 323
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift at Press 3, what should you check first?",
+     "options": [
+      {
+       "text": "Check the high severity hydraulic oil leak near the main cylinder.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Check the closed secondary valve on Press 1.",
+       "card_id": null
+      },
+      {
+       "text": "Check the normal temperature reading on the conveyor motor.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "First, check Press 3 where hydraulic oil is leaking near the main cylinder and a drip tray was added."
+      }
+     ],
+     "voice_text": "First, check Press 3 where hydraulic oil is leaking near the main cylinder and a drip tray was added."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "Press 3",
+     "shifts_in_row": 4,
+     "max_similarity": 0.984
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "R3",
+   "category": "recurrence",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 370,
+    "structure": 835,
+    "questions": 533,
+    "recurrence": 324,
+    "brief": 535,
+    "quiz": 720,
+    "grade_right": 136,
+    "grade_wrong": 171
+   },
+   "transcript": "Press 3 hydraulic oil leak is still open. The main cylinder seal is leaking, please check it.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press 3",
+      "station": null,
+      "symptom": "Hydraulic oil leak at the main cylinder seal",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": null,
+      "quote": "Press 3 hydraulic oil leak is still open. The main cylinder seal is leaking, please check it.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press 3 hydraulic oil leak is still open.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.989,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 136
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.993,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 171
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Which station or area is Press 3 located in?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "Press 3",
+       "symptom": "Hydraulic oil leak at the main cylinder seal",
+       "shifts_in_row": 4,
+       "max_similarity": 0.974,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.974
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.974
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.974
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 324
+     }
+    },
+    "quiz": {
+     "question": "You arrive for your shift at Press 3. What must you check FIRST?",
+     "options": [
+      {
+       "text": "Check the hydraulic oil leak at the main cylinder seal.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Inspect the normal conveyor belt speed.",
+       "card_id": null
+      },
+      {
+       "text": "Verify the closed secondary valve status.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press 3 hydraulic oil leak is still open.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "First, check Press 3 where the hydraulic oil leak at the main cylinder seal is still open."
+      }
+     ],
+     "voice_text": "First, check Press 3 where the hydraulic oil leak at the main cylinder seal is still open."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "Press 3",
+     "shifts_in_row": 4,
+     "max_similarity": 0.974
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "R4",
+   "category": "recurrence",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 373,
+    "structure": 684,
+    "questions": 549,
+    "recurrence": 303,
+    "brief": 613,
+    "quiz": 656,
+    "grade_right": 130,
+    "grade_wrong": 138
+   },
+   "transcript": "Night shift handover. Press three still has a hydraulic oil leak near the main cylinder and it is still open. Also line four is running normal.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press three",
+      "station": null,
+      "symptom": "hydraulic oil leak near the main cylinder",
+      "status": "open",
+      "severity": "high",
+      "kind": "leak",
+      "action_taken": null,
+      "quote": "Press three still has a hydraulic oil leak near the main cylinder and it is still open.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press three still has a hydraulic oil leak near the main cylinder and it is still open.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.989,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 130
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.994,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 138
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "What action was taken on press three and was the area made safe?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [
+      {
+       "card_id": "c1",
+       "equipment": "Press three",
+       "symptom": "hydraulic oil leak near the main cylinder",
+       "shifts_in_row": 4,
+       "max_similarity": 0.977,
+       "evidence": [
+        {
+         "shift": "Day 1 · 06:00",
+         "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+         "similarity": 0.977
+        },
+        {
+         "shift": "Night 1 · 18:00",
+         "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+         "similarity": 0.977
+        },
+        {
+         "shift": "Day 2 · 06:00",
+         "quote": "Press 3 hydraulic oil leak is still open.",
+         "similarity": 0.977
+        }
+       ]
+      }
+     ],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 303
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift at Press three, what must you check first?",
+     "options": [
+      {
+       "text": "Check the hydraulic oil leak near the main cylinder.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Inspect the closed secondary valve assembly.",
+       "card_id": null
+      },
+      {
+       "text": "Verify normal pressure on the auxiliary gauge.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press three still has a hydraulic oil leak near the main cylinder and it is still open.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "Night shift, first, check Press three because there is a hydraulic oil leak near the main cylinder."
+      }
+     ],
+     "voice_text": "Night shift, first, check Press three because there is a hydraulic oil leak near the main cylinder."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": true,
+    "recurrence_expected": true,
+    "recurrence_ok": true,
+    "recurrence_top": {
+     "equipment": "Press three",
+     "shifts_in_row": 4,
+     "max_similarity": 0.977
+    },
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "Q1",
+   "category": "question",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 406,
+    "structure": 724,
+    "questions": 541,
+    "recurrence": 309,
+    "brief": 710,
+    "quiz": 747,
+    "grade_right": 143,
+    "grade_wrong": 98
+   },
+   "transcript": "Press seven is making a strange noise. Anyway, that is all I have for you.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "Press seven",
+      "station": null,
+      "symptom": "Making a strange noise",
+      "status": "open",
+      "severity": "medium",
+      "kind": "noise",
+      "action_taken": null,
+      "quote": "Press seven is making a strange noise.",
+      "confidence": 1.0,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. Press seven is making a strange noise.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.991,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 143
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.99,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 98
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "Did you check which station on press seven the noise is coming from?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 309
+     }
+    },
+    "quiz": {
+     "question": "You arrive at the start of your shift. What must you check FIRST?",
+     "options": [
+      {
+       "text": "Check if Press seven is making a strange noise.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Inspect the closed status of the equipment.",
+       "card_id": null
+      },
+      {
+       "text": "Verify normal operation with no issues.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "Press seven is making a strange noise.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "First, check seven, it is making a strange noise."
+      }
+     ],
+     "voice_text": "First, check seven, it is making a strange noise."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  },
+  {
+   "id": "Q2",
+   "category": "question",
+   "title": "",
+   "latency_ms": {
+    "transcribe": 300,
+    "structure": 743,
+    "questions": 753,
+    "recurrence": 318,
+    "brief": 874,
+    "quiz": 639,
+    "grade_right": 160,
+    "grade_wrong": 141
+   },
+   "transcript": "3번 프레스에 문제가 생겼어요. 아직 상태는 잘 모르겠어요.",
+   "models": {
+    "transcribe": "gemini-transcribe-1",
+    "structure": "gemini-3.5-flash-lite",
+    "questions": "gemini-3.5-flash-lite",
+    "recurrence": "gemini-embedding-2",
+    "brief": "gemini-3.5-flash-lite",
+    "quiz": "gemini-3.5-flash-lite",
+    "grader": "gemini-decision-2"
+   },
+   "result": {
+    "has_handover": true,
+    "cards": [
+     {
+      "id": "c1",
+      "equipment": "3번 프레스",
+      "station": null,
+      "symptom": "3번 프레스 문제 발생",
+      "status": "open",
+      "severity": "medium",
+      "kind": "other",
+      "action_taken": null,
+      "quote": "3번 프레스에 문제가 생겼어요.",
+      "confidence": 0.95,
+      "missing": [
+       "station",
+       "action_taken"
+      ],
+      "needs_confirmation": false,
+      "answers": []
+     }
+    ],
+    "dropped": [],
+    "contradictions": [],
+    "grade_right": {
+     "correct": true,
+     "feedback": "Correct. 3번 프레스에 문제가 생겼어요.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.992,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 160
+    },
+    "grade_wrong": {
+     "correct": false,
+     "feedback": "That is not the first thing to check — the card below is where the answer comes from.",
+     "evidence_card_id": "c1",
+     "evidence_quote": null,
+     "confidence": 0.989,
+     "grader": "gemini-decision-2",
+     "grader_agreement": true,
+     "latency_ms": 141
+    },
+    "questions": [
+     {
+      "id": "q1",
+      "target_card_id": "c1",
+      "question": "3번 프레스의 정확한 문제가 무엇이고, 어떤 조치를 취하셨나요?"
+     }
+    ],
+    "recurrence": {
+     "alerts": [],
+     "meta": {
+      "task": "recurrence",
+      "model": "gemini-embedding-2",
+      "ms": 318
+     }
+    },
+    "quiz": {
+     "question": "Starting your shift, what is the first issue you must check regarding the press equipment?",
+     "options": [
+      {
+       "text": "Check the 3번 프레스 because there is a reported problem.",
+       "card_id": "c1"
+      },
+      {
+       "text": "Inspect the closed area for normal operating conditions.",
+       "card_id": null
+      },
+      {
+       "text": "Review lower priority routine maintenance logs.",
+       "card_id": null
+      }
+     ],
+     "correct_index": 0,
+     "explanation": "3번 프레스에 문제가 생겼어요.",
+     "evidence_card_id": "c1"
+    },
+    "brief": {
+     "sentences": [
+      {
+       "card_id": "c1",
+       "text": "야간 근무자 여러분, 첫째로 3번 프레스에 문제가 발생했으니 확인해 주세요."
+      }
+     ],
+     "voice_text": "야간 근무자 여러분, 첫째로 3번 프레스에 문제가 발생했으니 확인해 주세요."
+    },
+    "priority_card_id": "c1"
+   },
+   "scores": {
+    "has_handover_ok": true,
+    "card_count_ok": true,
+    "expected_cards": 1,
+    "kept_cards": 1,
+    "matched_cards": 1,
+    "extra_cards": 0,
+    "kept_quotes_grounded": 1,
+    "kept_quotes_total": 1,
+    "dropped_count": 0,
+    "fields": {
+     "equipment": {
+      "hit": 1,
+      "total": 1
+     },
+     "status": {
+      "hit": 1,
+      "total": 1
+     },
+     "severity": {
+      "hit": 1,
+      "total": 1
+     },
+     "kind": {
+      "hit": 1,
+      "total": 1
+     }
+    },
+    "per_card": [
+     {
+      "matched": true,
+      "status": true,
+      "severity": true,
+      "kind": true,
+      "equipment": true
+     }
+    ],
+    "questions_provided": true,
+    "recurrence_predicted": false,
+    "recurrence_expected": false,
+    "recurrence_ok": true,
+    "quiz_generated": true,
+    "quiz_correct_points_at_priority": true,
+    "grade_right_ok": true,
+    "grade_wrong_ok": true,
+    "grader": "gemini-decision-2",
+    "brief_ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "samples": [
+  {
+   "id": "clean_en",
+   "title": "Clean English handover",
+   "blurb": "Day → Night · Press 3 leak + Conveyor 2 motor",
+   "audio_url": "/samples/clean_en.mp3",
+   "audio_seconds": 22.9
+  },
+  {
+   "id": "mixed_noise",
+   "title": "Korean–English mix over machine noise",
+   "blurb": "4th shift in a row for Press 3 · mixing Korean + English with factory hum",
+   "audio_url": "/samples/mixed_noise.mp3",
+   "audio_seconds": 27.7
+  },
+  {
+   "id": "off_topic",
+   "title": "Off-topic chatter (no handover)",
+   "blurb": "A recording with zero handover content — watch BATON refuse to invent cards",
+   "audio_url": "/samples/off_topic.mp3",
+   "audio_seconds": 14.3
+  }
+ ]
+}

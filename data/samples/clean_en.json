@@ -1,0 +1,230 @@
+{
+ "id": "clean_en",
+ "title": "Clean English handover",
+ "blurb": "Day → Night · Press 3 leak + Conveyor 2 motor",
+ "audio_url": "/samples/clean_en.mp3",
+ "audio_seconds": 22.9,
+ "generated_at": "2027-01-02 01:08",
+ "transcript": "Night shift, this is day shift handing over. Conveyor two motor is running hot. The temperature alarm went off twice this afternoon, so I slowed the line down and I am monitoring it. Press three has a hydraulic oil leak near the main cylinder. I put a drip tray underneath and tagged it out, but it is still open. Everything else is running normal.",
+ "structure": {
+  "has_handover": true,
+  "cards": [
+   {
+    "id": "c1",
+    "equipment": "Conveyor two motor",
+    "station": null,
+    "symptom": "Motor is running hot and temperature alarm went off twice",
+    "status": "monitoring",
+    "severity": "medium",
+    "kind": "temperature",
+    "action_taken": "slowed the line down and I am monitoring it",
+    "quote": "Conveyor two motor is running hot. The temperature alarm went off twice this afternoon, so I slowed the line down and I am monitoring it.",
+    "confidence": 1.0,
+    "missing": [
+     "station"
+    ],
+    "needs_confirmation": false,
+    "answers": []
+   },
+   {
+    "id": "c2",
+    "equipment": "Press three",
+    "station": null,
+    "symptom": "Hydraulic oil leak near the main cylinder",
+    "status": "open",
+    "severity": "high",
+    "kind": "leak",
+    "action_taken": "put a drip tray underneath and tagged it out",
+    "quote": "Press three has a hydraulic oil leak near the main cylinder. I put a drip tray underneath and tagged it out, but it is still open.",
+    "confidence": 1.0,
+    "missing": [
+     "station"
+    ],
+    "needs_confirmation": false,
+    "answers": []
+   }
+  ],
+  "dropped": [],
+  "contradictions": []
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "target_card_id": "c1",
+   "question": "Where exactly is conveyor two motor located?"
+  }
+ ],
+ "interview": {
+  "answers": [
+   {
+    "question_id": "q1",
+    "target_card_id": "c1",
+    "question": "Where exactly is conveyor two motor located?",
+    "answer": "The conveyor two motor is on Line A. I slowed the line down and I am watching it every thirty minutes."
+   }
+  ],
+  "applied": [
+   {
+    "card_id": "c1",
+    "evidence": "I slowed the line down and I am watching it every thirty minutes.",
+    "action_taken": "slowed the line down",
+    "note": "Motor is on Line A and being watched every thirty minutes"
+   }
+  ]
+ },
+ "cards_after": [
+  {
+   "id": "c1",
+   "equipment": "Conveyor two motor",
+   "station": null,
+   "symptom": "Motor is running hot and temperature alarm went off twice",
+   "status": "monitoring",
+   "severity": "medium",
+   "kind": "temperature",
+   "action_taken": "slowed the line down",
+   "quote": "Conveyor two motor is running hot. The temperature alarm went off twice this afternoon, so I slowed the line down and I am monitoring it.",
+   "confidence": 1.0,
+   "missing": [
+    "station"
+   ],
+   "needs_confirmation": false,
+   "answers": [
+    {
+     "question": "Where exactly is conveyor two motor located?",
+     "answer": "The conveyor two motor is on Line A. I slowed the line down and I am watching it every thirty minutes."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "equipment": "Press three",
+   "station": null,
+   "symptom": "Hydraulic oil leak near the main cylinder",
+   "status": "open",
+   "severity": "high",
+   "kind": "leak",
+   "action_taken": "put a drip tray underneath and tagged it out",
+   "quote": "Press three has a hydraulic oil leak near the main cylinder. I put a drip tray underneath and tagged it out, but it is still open.",
+   "confidence": 1.0,
+   "missing": [
+    "station"
+   ],
+   "needs_confirmation": false,
+   "answers": []
+  }
+ ],
+ "brief": {
+  "script": {
+   "sentences": [
+    {
+     "card_id": "c2",
+     "text": "First, check Press three for the hydraulic oil leak near the main cylinder."
+    },
+    {
+     "card_id": null,
+     "text": "Night shift, here is the next update."
+    },
+    {
+     "card_id": "c1",
+     "text": "Conveyor two motor is running hot and the temperature alarm went off."
+    }
+   ],
+   "voice_text": "First, check Press three for the hydraulic oil leak near the main cylinder. Night shift, here is the next update. Conveyor two motor is running hot and the temperature alarm went off."
+  },
+  "voice": "Kore",
+  "audio_url": "/samples/clean_en-brief.wav",
+  "meta": {
+   "task": "brief",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 800,
+   "tts_model": "gemini-3.8-flash-tts",
+   "tts_ms": 4033
+  }
+ },
+ "quiz": {
+  "question": "You arrive for your shift. What high priority item must you check first based on the handover?",
+  "options": [
+   {
+    "text": "Check the hydraulic oil leak on press three.",
+    "card_id": "c2"
+   },
+   {
+    "text": "Check the temperature of conveyor two motor.",
+    "card_id": "c1"
+   },
+   {
+    "text": "Verify the status of the closed line.",
+    "card_id": null
+   }
+  ],
+  "correct_index": 0,
+  "explanation": "Press three has a hydraulic oil leak near the main cylinder.",
+  "evidence_card_id": "c2"
+ },
+ "recurrence": {
+  "alerts": [
+   {
+    "card_id": "c2",
+    "equipment": "Press three",
+    "symptom": "Hydraulic oil leak near the main cylinder",
+    "shifts_in_row": 4,
+    "max_similarity": 0.975,
+    "evidence": [
+     {
+      "shift": "Day 1 · 06:00",
+      "quote": "Press 3 has a small hydraulic oil leak near the main cylinder.",
+      "similarity": 0.975
+     },
+     {
+      "shift": "Night 1 · 18:00",
+      "quote": "Press 3 is still leaking hydraulic oil near the main cylinder.",
+      "similarity": 0.975
+     },
+     {
+      "shift": "Day 2 · 06:00",
+      "quote": "Press 3 hydraulic oil leak is still open.",
+      "similarity": 0.975
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "transcribe": {
+   "model": "gemini-transcribe-1",
+   "ms": 574
+  },
+  "structure": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 4887,
+   "task": "structure"
+  },
+  "questions": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 554,
+   "task": "questions"
+  },
+  "interview": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 2787,
+   "task": "interview"
+  },
+  "recurrence": {
+   "task": "recurrence",
+   "model": "gemini-embedding-2",
+   "ms": 385
+  },
+  "brief": {
+   "task": "brief",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 800,
+   "tts_model": "gemini-3.8-flash-tts",
+   "tts_ms": 4033
+  },
+  "quiz": {
+   "model": "gemini-3.5-flash-lite",
+   "ms": 901,
+   "task": "quiz"
+  }
+ }
+}

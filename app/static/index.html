@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BATON — the 10-minute handover ritual</title>
+  <meta name="description" content="A voice-first shift-handover ritual powered by the Gemini API: Gemini interviews the outgoing technician, briefs the next shift by ear, and checks they understood.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" id="brandHome" aria-label="BATON home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><rect x="3" y="13" width="15" height="6" rx="3" fill="currentColor"/><rect x="18" y="13" width="11" height="6" rx="3" fill="currentColor" opacity=".45"/><circle cx="27" cy="16" r="3.4" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">BATON</span>
+    </a>
+    <div class="topbar-right">
+      <span class="chip chip-soft" id="healthChip" title="Server status">checking…</span>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view view-home">
+      <div class="hero">
+        <p class="eyebrow">Shift handover, by ear</p>
+        <h1>The baton is<br>in your hand.</h1>
+        <p class="lede">Say your handover out loud. Gemini turns it into evidence-backed cards, asks the questions the next shift would ask, briefs them by voice — then checks they actually understood.</p>
+
+        <div class="pass-wrap">
+          <button id="passBtn" class="pass-btn" aria-label="Pass the baton: start recording">
+            <span class="pass-ring" aria-hidden="true"></span>
+            <span class="pass-ring pass-ring-2" aria-hidden="true"></span>
+            <span class="pass-inner">
+              <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Zm5.5-3.5a5.5 5.5 0 0 1-11 0H4.5a7.5 7.5 0 0 0 6.5 7.43V21h2v-2.07a7.5 7.5 0 0 0 6.5-7.43H17.5Z" fill="currentColor"/></svg>
+              <span class="pass-label">PASS THE BATON</span>
+              <span class="pass-sub">tap · speak 30–90 seconds</span>
+            </span>
+          </button>
+          <label class="upload-link">
+            <input type="file" id="fileInput" accept="audio/*" hidden>
+            <span>or upload an audio file</span>
+          </label>
+        </div>
+
+        <div class="record-panel" id="recordPanel" hidden>
+          <div class="rec-top">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="recState">Recording…</span>
+            <span class="rec-timer" id="recTimer">0:00</span>
+          </div>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <p class="rec-hint" id="recHint">Talk like you would to the next shift: what is wrong, what you already did, what is still open.</p>
+          <div class="rec-actions">
+            <button id="recCancel" class="btn btn-ghost">Cancel</button>
+            <button id="recStop" class="btn btn-amber">Done — use this</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="samples" aria-labelledby="samplesTitle">
+        <div class="section-head">
+          <h2 id="samplesTitle">Try a recorded shift</h2>
+          <p>No microphone? One tap replays a real Gemini run on a synthetic recording — then grades your read-back live.</p>
+        </div>
+        <div id="sampleList" class="sample-grid"></div>
+      </section>
+
+      <section class="how" aria-label="How BATON works">
+        <ol class="how-list">
+          <li><b>Pass</b><span>Record 30–90 seconds, or tap a recorded shift.</span></li>
+          <li><b>Structure + Interview</b><span>Gemini builds baton cards with the exact words as evidence, and asks the questions the next shift would ask.</span></li>
+          <li><b>Receive</b><span>The next shift listens to a 20–30 second spoken briefing, worded from the cards.</span></li>
+          <li><b>Read-back</b><span>One 10-second scenario quiz. Wrong? The evidence card comes back. Right? The baton is signed.</span></li>
+        </ol>
+      </section>
+
+      <footer class="footer">
+        <span>Synthetic data only · no login · keys stay server-side</span>
+        <a href="https://github.com/absz991013-blip/baton" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      </footer>
+    </section>
+
+    <!-- ============ RITUAL ============ -->
+    <section id="view-ritual" class="view view-ritual" hidden>
+      <nav class="stepper" aria-label="Ritual steps">
+        <div class="step" data-step="pass"><i>1</i><span>Pass</span></div>
+        <div class="step" data-step="cards"><i>2</i><span>Structure</span></div>
+        <div class="step" data-step="receive"><i>3</i><span>Receive</span></div>
+        <div class="step" data-step="quiz"><i>4</i><span>Read-back</span></div>
+      </nav>
+
+      <div id="ritualNote" class="ritual-note" hidden></div>
+
+      <!-- STEP loading -->
+      <div id="stepLoading" class="step-panel" hidden>
+        <div class="loading-card">
+          <div class="loading-orbit" aria-hidden="true"><span></span></div>
+          <h2 id="loadingTitle">Listening back…</h2>
+          <ul id="loadingSteps" class="loading-steps"></ul>
+          <p class="loading-tip">Gemini is doing the listening, structuring, and checking. The baton stays with you.</p>
+        </div>
+      </div>
+
+      <!-- STEP 2: cards + interview -->
+      <div id="stepCards" class="step-panel" hidden>
+        <div class="step-head">
+          <p class="eyebrow">Step 2 · Structure + Interview</p>
+          <h2 id="cardsTitle">Your handover, as evidence-backed cards</h2>
+          <p class="step-sub" id="cardsSub">Every card keeps the technician's own words. A card without a verbatim quote is thrown away by the server, not by the model.</p>
+        </div>
+
+        <div id="offTopicBox" class="off-topic" hidden>
+          <div class="off-topic-icon" aria-hidden="true">∅</div>
+          <h3>No handover content in this recording</h3>
+          <p>BATON found nothing worth a card — and it will not invent one. Try a real handover or one of the recorded shifts.</p>
+        </div>
+
+        <div id="audioReview" class="audio-review" hidden>
+          <span class="audio-review-label">Original recording</span>
+          <audio id="origAudio" controls preload="none"></audio>
+        </div>
+
+        <div class="transcript-box">
+          <button type="button" id="transcriptToggle" class="transcript-toggle" aria-expanded="false">
+            <span>Transcript</span><span id="transcriptCount" class="muted"></span><span class="chev">▾</span>
+          </button>
+          <div id="transcriptBody" class="transcript-body" hidden></div>
+        </div>
+
+        <div id="contradictionNote" class="contradiction-note" hidden></div>
+        <div id="cardsList" class="cards-list"></div>
+        <div id="droppedNote" class="dropped-note" hidden></div>
+
+        <div id="interviewBox" class="interview-box" hidden>
+          <div class="interview-head">
+            <h3>Next shift would ask</h3>
+            <p>Gemini turns the gaps in the cards into up to three questions for the outgoing technician.</p>
+          </div>
+          <div id="questionList"></div>
+          <div id="interviewActions" class="interview-actions">
+            <button id="attachBtn" class="btn btn-amber" disabled>Attach answers to cards</button>
+          </div>
+          <div id="appliedList" class="applied-list" hidden></div>
+        </div>
+
+        <div class="step-actions">
+          <button id="cardsBack" class="btn btn-ghost">← Back</button>
+          <button id="toReceiveBtn" class="btn btn-amber" disabled>Hand the baton to the next shift →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: receive -->
+      <div id="stepReceive" class="step-panel" hidden>
+        <div class="step-head">
+          <p class="eyebrow">Step 3 · Receive</p>
+          <h2>Night shift, listen up.</h2>
+          <p class="step-sub">A 20–30 second briefing, generated from the signed cards and spoken by Gemini TTS. Tap any line to see the technician's original words.</p>
+        </div>
+
+        <div id="recurrenceBanner" class="recurrence-banner" hidden></div>
+
+        <div class="brief-player">
+          <button id="briefPlay" class="brief-play" aria-label="Play the briefing">
+            <svg id="briefPlayIcon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+          <div class="brief-player-body">
+            <div class="brief-player-title" id="briefPlayerTitle">20-second voice briefing</div>
+            <div class="brief-progress"><div id="briefProgress" class="brief-progress-bar"></div></div>
+            <div class="brief-meta" id="briefMeta"></div>
+            <audio id="briefAudio" preload="auto"></audio>
+          </div>
+        </div>
+
+        <div id="briefSentences" class="brief-sentences"></div>
+
+        <div id="quotePanel" class="quote-panel" hidden>
+          <div class="quote-panel-head">
+            <span class="eyebrow">Original words · not a summary</span>
+            <button id="quoteSpeak" class="btn btn-small btn-ghost">🔊 Hear it</button>
+          </div>
+          <blockquote id="quoteText"></blockquote>
+          <div id="quoteMeta" class="muted"></div>
+        </div>
+
+        <div id="receiveCards" class="cards-list compact"></div>
+
+        <div class="step-actions">
+          <button id="receiveBack" class="btn btn-ghost">← Back to cards</button>
+          <button id="toQuizBtn" class="btn btn-amber">I'm ready — quiz me →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: quiz -->
+      <div id="stepQuiz" class="step-panel" hidden>
+        <div class="step-head">
+          <p class="eyebrow">Step 4 · Read-back</p>
+          <h2 id="quizHeading">Line start is in 10 minutes.</h2>
+          <p class="step-sub">A ten-second scenario, graded live by Gemini Decision 2. Get it right and the baton is signed.</p>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-timer" id="quizTimer" aria-hidden="true"><span></span></div>
+          <p class="quiz-question" id="quizQuestion"></p>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div id="quizResult" class="quiz-result" hidden></div>
+        </div>
+
+        <div class="step-actions">
+          <button id="quizBack" class="btn btn-ghost">← Back to briefing</button>
+          <button id="quizRetry" class="btn btn-amber" hidden>Try again</button>
+        </div>
+      </div>
+
+      <!-- SIGNED -->
+      <div id="stepSigned" class="step-panel" hidden>
+        <div class="signed-card">
+          <div class="signed-stamp" aria-hidden="true">✓</div>
+          <p class="eyebrow">Baton signed</p>
+          <h2 id="signedTitle">Day shift → Night shift</h2>
+          <p class="signed-time" id="signedTime"></p>
+          <div id="signedSummary" class="signed-summary"></div>
+          <div class="signed-actions">
+            <button id="againBtn" class="btn btn-amber">Pass another baton</button>
+            <button id="homeBtn" class="btn btn-ghost">Back to start</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
